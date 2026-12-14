@@ -176,6 +176,16 @@ body,.hero{background:#fff;color:var(--ink)}
 .showcase-controls{background:#eef6ff;border-color:#c8ddef}
 .showcase-controls button{color:#405b74}
 .showcase-controls button[aria-pressed="true"],.showcase-controls .showcase-download{background:#0066cc;color:#fff}
+
+/* Keep the original Cardwing blue panels on the white canvas. */
+.story .gallery-block,.story .gallery-block:has(>.screen-gallery),.story.duo-showcase,.plans{background:radial-gradient(ellipse at 90% 10%,#4a7da5 0,transparent 58%),#285579;color:#f7f8fc;border:1px solid #7299b9;border-radius:28px}
+.story .gallery-block:not(:has(>.screen-gallery)),.story.duo-showcase{padding:24px}
+.story .gallery-block p,.story .gallery-block:has(>.screen-gallery)>p,.story.duo-showcase p,.plans p,.plans .plan-note,.privacy-points,.privacy-feature p:last-child{color:#d5e3ef}
+.story .screen-gallery figcaption,.widget-gallery figcaption,.duo-slide figcaption{color:#d5e3ef}
+.story .gallery-block .kicker,.story.duo-showcase .kicker,.privacy-feature .privacy-eyebrow{color:#c6def2}
+.widget-gallery{background:transparent;border-color:#7299b9}
+.privacy-symbol{background:#3b6b92;color:#fff}
+.story .gallery-block .pro-gold,.plans .pro-gold{color:#f2c777}
 </style>
 <script>
 (function(){var dark=false;try{dark=localStorage.getItem('cardwing-theme')==='dark'}catch(e){}document.documentElement.dataset.theme=dark?'dark':'light';document.getElementById('light-theme').media=dark?'not all':'all'})();
