@@ -131,6 +131,11 @@ body{background:#193c5b}.hero{background:radial-gradient(ellipse at 50% 80%,#407
 /* Center fitting galleries without clipping the start of overflowing rows. */
 .story .screen-gallery>figure:first-child{margin-inline-start:auto}
 .story .screen-gallery>figure:last-child{margin-inline-end:auto}
+
+/* Align phone image bottoms with the lead artwork; captions sit below. */
+.story .gallery-block>.screen-gallery:has(>.feature-art){align-items:flex-end;padding-bottom:5rem}
+.story .screen-gallery:has(>.feature-art)>figure{position:relative}
+.story .screen-gallery:has(>.feature-art)>figure>figcaption{position:absolute;top:100%;left:0;width:100%}
 </style>
 </head>
 <body id="top"><div class="hero"><header class="wrap top"><a class="brand nav-brand" href="/" aria-label="Cardwing home"><img class="brand-logo" src="Cardwing-social-profile.png" alt=""><span class="nav-name">Cardwing</span></a><nav class="links" aria-label="Main navigation"><a href="/pricing/">Free &amp; <span class="pro-gold">Pro</span></a><a href="/airports/">Airports</a><a href="/support/" target="_blank" rel="noopener noreferrer">Help</a><span class="language-switch" role="group" aria-label="Language"><a href="/" lang="en" hreflang="en" aria-label="English" aria-current="page">EN</a><a href="/fr/" lang="fr-CA" hreflang="fr-CA" aria-label="Français">FR</a></span></nav><a class="nav-download" href="https://apps.apple.com/us/app/cardwing/id6836096925">Get the app</a></header>
