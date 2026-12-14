@@ -133,9 +133,40 @@ body{background:#193c5b}.hero{background:radial-gradient(ellipse at 50% 80%,#407
 .story .screen-gallery>figure:last-child{margin-inline-end:auto}
 
 /* Align phone image bottoms with the lead artwork; captions sit below. */
-.story .gallery-block>.screen-gallery:has(>.feature-art){align-items:flex-end;padding-bottom:5rem}
+.story .gallery-block:has(>.screen-gallery)>.screen-gallery:has(>.feature-art){align-items:flex-end;padding-bottom:5rem}
 .story .screen-gallery:has(>.feature-art)>figure{position:relative}
 .story .screen-gallery:has(>.feature-art)>figure>figcaption{position:absolute;top:100%;left:0;width:100%}
+
+/* White canvas and soft blue product sections. */
+:root{color-scheme:light;--ink:#1d1d1f;--muted:#526174;--paper:#fff;--line:#d5e2ef;--panel:#eef6ff;--blue:#0066cc}
+body,.hero{background:#fff;color:var(--ink)}
+.hero p,.hero .hero-proof,.story-intro,.gallery-block p,.story .gallery-block:has(>.screen-gallery)>p{color:var(--muted)}
+.hero .kicker,.kicker,.hero .tag{color:#32658c}
+.story .gallery-block:has(>.screen-gallery),.widget-gallery,.privacy-feature{background:#eef6ff;border-color:#d5e5f4}
+.story .screen-gallery figcaption,.widget-gallery figcaption,.duo-slide figcaption,.privacy-points,.privacy-feature p:last-child{color:#435b70}
+.privacy-feature .privacy-eyebrow{color:#32658c}
+.privacy-symbol{background:#dcecff;color:#22649a}
+.widget-gallery img{box-shadow:0 12px 30px #244b7018}
+.top{background:rgba(255,255,255,.94);color:#1d1d1f;border-color:#d5e2ef;box-shadow:0 6px 24px #244b7014}
+.top .links a,.top .brand{color:#1d1d1f}
+.nav-download{background:#0066cc;color:#fff!important}
+.nav-download:hover{background:#0057ad}
+.language-switch{border-color:#b7cce0}
+.language-switch a[aria-current="page"]{background:#e3f0fc;color:#164c79}
+.pro-gold{color:#91620c}
+.plans{background:#eef6ff;color:#1d1d1f}
+.plan-note,.plans p{color:#526174}
+.plan-action{background:#0066cc;color:#fff}
+.duo-jump a{color:#245a88;border-color:#b7cfe4;background:#eef6ff}
+.duo-slides{scrollbar-color:#91afc9 #edf5fc}
+.site-footer,.footer{color:#526174;border-color:#d5e2ef}
+.footer-brand,.site-footer .footer-links a{color:#1d1d1f}
+.footer-top{border-color:#d5e2ef}
+.floating-top{background:#fff;color:#0066cc;border-color:#b7cce0;box-shadow:0 5px 18px #244b7022}
+.floating-top:hover{background:#e3f0fc}
+.showcase-controls{background:#eef6ff;border-color:#c8ddef}
+.showcase-controls button{color:#405b74}
+.showcase-controls button[aria-pressed="true"],.showcase-controls .showcase-download{background:#0066cc;color:#fff}
 </style>
 </head>
 <body id="top"><div class="hero"><header class="wrap top"><a class="brand nav-brand" href="/" aria-label="Cardwing home"><img class="brand-logo" src="Cardwing-social-profile.png" alt=""><span class="nav-name">Cardwing</span></a><nav class="links" aria-label="Main navigation"><a href="/pricing/">Free &amp; <span class="pro-gold">Pro</span></a><a href="/airports/">Airports</a><a href="/support/" target="_blank" rel="noopener noreferrer">Help</a><span class="language-switch" role="group" aria-label="Language"><a href="/" lang="en" hreflang="en" aria-label="English" aria-current="page">EN</a><a href="/fr/" lang="fr-CA" hreflang="fr-CA" aria-label="Français">FR</a></span></nav><a class="nav-download" href="https://apps.apple.com/us/app/cardwing/id6836096925">Get the app</a></header>
