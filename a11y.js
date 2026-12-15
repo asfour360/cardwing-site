@@ -71,6 +71,23 @@
     }
   });
 
+  document.querySelectorAll('label[for]').forEach((label) => {
+    const control = document.getElementById(label.htmlFor);
+    if (control && !control.getAttribute('aria-label') && !control.getAttribute('aria-labelledby')) {
+      const text = (label.textContent || '').trim();
+      if (text) control.setAttribute('aria-label', text);
+    }
+  });
+
+  // The airport list is the keyboard and screen-reader equivalent of the visual map.
+  // Hide Leaflet's decorative tile grid to prevent hundreds of unlabeled images in the reading order.
+  const map = document.getElementById('map');
+  const airportList = document.getElementById('list');
+  if (map && airportList) {
+    map.setAttribute('aria-hidden', 'true');
+    airportList.setAttribute('aria-label', french ? 'Liste des aéroports et salons' : 'Airport and lounge list');
+  }
+
   if (french) {
     document.querySelectorAll('a[href="/support/"]').forEach((link) => {
       link.href = '/fr/help/';
