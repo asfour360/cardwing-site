@@ -189,7 +189,7 @@ body,.hero{background:#fff;color:var(--ink)}
 .story .gallery-block .pro-gold,.plans .pro-gold{color:#f2c777}
 </style>
 <script>
-(function(){var dark=false;try{dark=localStorage.getItem('cardwing-theme')==='dark'}catch(e){}document.documentElement.dataset.theme=dark?'dark':'light';document.getElementById('light-theme').media=dark?'not all':'all'})();
+(function(){var s=null;try{s=localStorage.getItem('cardwing-theme')}catch(e){}var dark=s==='dark'||(s!=='light'&&!!(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches));document.documentElement.dataset.theme=dark?'dark':'light';document.getElementById('light-theme').media=dark?'not all':'all'})();
 </script>
 <style>
 /* Match every gallery screenshot to the blue promotional artwork. */
@@ -260,6 +260,7 @@ var button=document.querySelector('.theme-toggle');
 function apply(dark){document.documentElement.dataset.theme=dark?'dark':'light';document.getElementById('light-theme').media=dark?'not all':'all';button.setAttribute('aria-pressed',String(dark))}
 apply(document.documentElement.dataset.theme==='dark');
 button.addEventListener('click',function(){var dark=document.documentElement.dataset.theme!=='dark';apply(dark);try{localStorage.setItem('cardwing-theme',dark?'dark':'light')}catch(e){}});
+var mq=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)');function follow(e){var s=null;try{s=localStorage.getItem('cardwing-theme')}catch(_){}if(s!=='dark'&&s!=='light')apply(e.matches)}if(mq){if(mq.addEventListener)mq.addEventListener('change',follow);else if(mq.addListener)mq.addListener(follow)}
 })();
 </script>
 </body></html>
