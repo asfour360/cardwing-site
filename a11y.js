@@ -6,9 +6,23 @@
     : { skip: 'Skip to main content', newWindow: ' (opens in a new window)' };
 
   const nativeThemeControl = document.querySelector('.theme-toggle');
-  let dark = false;
-  try { dark = localStorage.getItem('cardwing-theme') === 'dark'; } catch (_) {}
+  // A saved moon/sun choice wins; otherwise follow the device's light or dark setting.
+  const savedTheme = () => { try { return localStorage.getItem('cardwing-theme'); } catch (_) { return null; } };
+  const systemDark = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+  const saved = savedTheme();
+  const dark = saved === 'dark' || (saved !== 'light' && !!(systemDark && systemDark.matches));
   document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+  const themeListeners = [];
+  if (systemDark) {
+    const follow = (event) => {
+      const s = savedTheme();
+      if (s === 'dark' || s === 'light') return;
+      document.documentElement.dataset.theme = event.matches ? 'dark' : 'light';
+      themeListeners.forEach((fn) => fn());
+    };
+    if (systemDark.addEventListener) systemDark.addEventListener('change', follow);
+    else if (systemDark.addListener) systemDark.addListener(follow);
+  }
 
   const style = document.createElement('style');
   style.textContent = `
@@ -73,6 +87,7 @@
       });
       header.append(toggle);
       render();
+      themeListeners.push(render);
     }
   }
 
