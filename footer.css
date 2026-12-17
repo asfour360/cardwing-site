@@ -82,3 +82,24 @@ html[data-theme="light"] .coming-soon h2,html[data-theme="light"] .soon-list h3{
 html[data-theme="light"] .soon-list p{color:#43556a!important}
 html[data-theme="dark"] .coming-soon h2,html[data-theme="dark"] .soon-list h3{color:#fff!important}
 html[data-theme="dark"] .soon-list p{color:#c5d2e1!important}
+
+/* Free & Pro boarding pass: Cardwing blue, readable text in light and dark mode (all pairs WCAG AA). */
+#top .pro-ticket{background:linear-gradient(145deg,#123c90,#164cae)!important;border:1px solid #8fb0ef!important;box-shadow:0 22px 60px #0b1d4a55!important;color:#fff!important}
+#top .ticket-masthead{background:#0c2152!important;border-bottom:1px solid #8fb0ef59!important;color:#fff!important}
+#top .ticket-masthead strong{color:#f2c777!important}
+#top .ticket-masthead span{color:#dbe6ff!important;font-size:.72rem}
+#top .ticket-price{background:linear-gradient(160deg,#0c2152,#123c90)!important;border-color:#8fb0ef!important}
+#top .ticket-price h2{color:#f2c777!important}
+#top .ticket-price .ticket-amount{color:#fff!important}
+#top .ticket-price p,#top .ticket-price .ticket-period,#top .ticket-price .ticket-trial{color:#e3ecff!important}
+#top .ticket-price .ticket-savings{background:#f2c777!important;border-color:#f2c777!important;color:#10223f!important}
+#top .ticket-price:after{background:repeating-linear-gradient(90deg,#dbe6ff 0 2px,transparent 2px 4px,#dbe6ff 4px 5px,transparent 5px 8px)!important;opacity:.3}
+#top .ticket-details{background:transparent!important}
+#top .ticket-details:before{color:#dbe6ff;opacity:.06}
+#top .ticket-switch legend{color:#e3ecff!important}
+#top .ticket-switch label{color:#fff!important;border-color:#8fb0ef!important;background:#0c215259}
+#top .ticket-switch label:has(input:checked){background:#f2c777!important;border-color:#f2c777!important;color:#10223f!important}
+#top .ticket-switch label:focus-within{outline:3px solid #ffd98a;outline-offset:2px}
+#top .ticket-benefits li{color:#fff!important}
+#top .ticket-benefits li::before{background:#f2c777!important;color:#10223f!important}
+#top .ticket-stack-layer{background:linear-gradient(110deg,#0c2152,#164cae)!important;border-color:#8fb0ef80!important}
