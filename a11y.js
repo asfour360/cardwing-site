@@ -148,4 +148,18 @@
     seo.dataset.cardwingSeo = 'true';
     document.head.append(seo);
   }
+
+  // Paint the page's own color behind it (overscroll bounce) and in the browser bar.
+  const syncBackdrop = () => {
+    const bg = getComputedStyle(document.body).backgroundColor;
+    if (!bg || bg === 'rgba(0, 0, 0, 0)' || bg === 'transparent') return;
+    document.documentElement.style.backgroundColor = bg;
+    let meta = document.querySelector('meta[name="theme-color"]:not([media])');
+    if (!meta) { meta = document.createElement('meta'); meta.name = 'theme-color'; document.head.append(meta); }
+    meta.content = bg;
+    document.querySelectorAll('meta[name="theme-color"][media]').forEach((m) => m.remove());
+  };
+  const queueBackdrop = () => requestAnimationFrame(syncBackdrop);
+  if (document.body) queueBackdrop(); else document.addEventListener('DOMContentLoaded', queueBackdrop);
+  new MutationObserver(queueBackdrop).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'class'] });
 })();

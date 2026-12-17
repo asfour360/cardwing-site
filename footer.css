@@ -119,3 +119,18 @@ html[data-theme="dark"] .soon-list p{color:#c5d2e1!important}
 @media (prefers-reduced-motion:reduce){#top .duo-slides{transition:none}}
 #top .duo-optimized{display:inline-flex;align-items:center;gap:8px;margin:4px 0 6px;padding:6px 14px;border:1px solid #8fb0ef;border-radius:999px;background:#0c2152!important;color:#fff!important;font-size:.85rem;font-weight:700;letter-spacing:.01em}
 #top .duo-optimized::before{content:"";width:8px;height:8px;border-radius:50%;background:#f2c777}
+
+/* The home page header lives inside .hero, which is isolated. Lift the whole hero
+   so its fixed nav stays above every screenshot further down the page. */
+#top>.hero{z-index:1000}
+
+/* "Your wallet stays yours" uses the same blue panel as the other sections. */
+#top .privacy-feature{background:radial-gradient(ellipse at 90% 10%,#4a7da5 0,transparent 58%),#285579!important;border:1px solid #7299b9!important;color:#f7f8fc!important}
+#top .privacy-feature h3{color:#f7f8fc!important}
+#top .privacy-feature p:last-child,#top .privacy-feature .privacy-points{color:#d5e3ef!important}
+#top .privacy-feature .privacy-eyebrow{color:#c6def2!important}
+#top .privacy-feature .privacy-symbol{background:#3b6b92!important;color:#fff!important}
+
+/* Footer: light frosted glass over the page's own background. */
+#top .cw-footer,body .cw-footer{--f-bg:rgba(255,255,255,.62);--f-card:rgba(255,255,255,.75);background:var(--f-bg);-webkit-backdrop-filter:blur(20px) saturate(1.4);backdrop-filter:blur(20px) saturate(1.4)}
+html[data-theme="dark"] body .cw-footer{--f-bg:rgba(255,255,255,.05);--f-card:rgba(255,255,255,.08);--f-fine:#bcc7d5;--f-link:#c6d1de}
