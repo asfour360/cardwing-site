@@ -48,14 +48,10 @@ html[data-theme="dark"] .cw-footer{--f-bg:#080b12;--f-ink:#f7f8fc;--f-link:#b9c5
 /* Keep the floating menu bar above every screenshot and animated section, including on iPhone Safari. */
 .top{z-index:1000!important;transform:translate3d(-50%,0,0)!important;-webkit-transform:translate3d(-50%,0,0)!important;will-change:transform;isolation:isolate;-webkit-backface-visibility:hidden;backface-visibility:hidden}
 
-/* Phones: comfortable side margins, left-aligned reading, no sideways scrolling. */
+/* Phones: comfortable side margins and no sideways scrolling; the hero and sections stay centered like on desktop. */
 @media (max-width:600px){
  body{overflow-x:hidden;overflow-x:clip}
  .wrap:not(.top){width:auto!important;max-width:none!important;margin-left:max(20px,env(safe-area-inset-left))!important;margin-right:max(20px,env(safe-area-inset-right))!important}
- .hero-grid,.hero-grid>div:first-child,.help-hero,.help-empty,.privacy-feature,.pricing-hero{text-align:left!important}
- .hero h1,.hero p,.hero .hero-proof,.help-hero h1,.help-search,.privacy-feature .privacy-eyebrow,.privacy-feature h3,.privacy-feature p:last-child,.privacy-points,.pricing-hero h1,.pricing-hero p{margin-left:0!important;margin-right:0!important}
- .hero-grid>div:first-child{margin-left:0!important;margin-right:0!important;width:100%}
- .privacy-symbols{justify-content:flex-start}
  .compare{table-layout:fixed;width:100%}
  .compare th,.compare td{overflow-wrap:anywhere;-webkit-hyphens:auto;hyphens:auto}
  .ticket-stack,.pro-ticket{max-width:100%}
