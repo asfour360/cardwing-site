@@ -44,3 +44,20 @@ html[data-theme="dark"] .cw-footer{--f-bg:#080b12;--f-ink:#f7f8fc;--f-link:#b9c5
 @media(max-width:820px){.cw-f-top{grid-template-columns:1fr;gap:28px}.cw-f-made{display:flex;align-items:center;gap:16px;padding:28px 0;border-bottom:1px solid var(--f-line)}}
 @media(max-width:520px){.cw-footer{padding:44px 0 32px}.cw-f-cols{grid-template-columns:1fr 1fr}.cw-f-inner{width:calc(100% - 32px)}}
 @media(prefers-reduced-motion:reduce){.cw-f-map .m-pulse{animation:none;opacity:.3;transform:scale(1.8)}}
+
+/* Keep the floating menu bar above every screenshot and animated section, including on iPhone Safari. */
+.top{z-index:1000!important;transform:translate3d(-50%,0,0)!important;-webkit-transform:translate3d(-50%,0,0)!important;will-change:transform;isolation:isolate;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+
+/* Phones: comfortable side margins, left-aligned reading, no sideways scrolling. */
+@media (max-width:600px){
+ body{overflow-x:hidden;overflow-x:clip}
+ .wrap:not(.top){width:auto!important;max-width:none!important;margin-left:max(20px,env(safe-area-inset-left))!important;margin-right:max(20px,env(safe-area-inset-right))!important}
+ .hero-grid,.hero-grid>div:first-child,.help-hero,.help-empty,.privacy-feature,.pricing-hero{text-align:left!important}
+ .hero h1,.hero p,.hero .hero-proof,.help-hero h1,.help-search,.privacy-feature .privacy-eyebrow,.privacy-feature h3,.privacy-feature p:last-child,.privacy-points,.pricing-hero h1,.pricing-hero p{margin-left:0!important;margin-right:0!important}
+ .hero-grid>div:first-child{margin-left:0!important;margin-right:0!important;width:100%}
+ .privacy-symbols{justify-content:flex-start}
+ .compare{table-layout:fixed;width:100%}
+ .compare th,.compare td{overflow-wrap:anywhere;-webkit-hyphens:auto;hyphens:auto}
+ .ticket-stack,.pro-ticket{max-width:100%}
+ .cw-f-inner{width:auto!important;margin-left:max(20px,env(safe-area-inset-left))!important;margin-right:max(20px,env(safe-area-inset-right))!important}
+}
