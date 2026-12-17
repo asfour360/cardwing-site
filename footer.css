@@ -69,3 +69,16 @@ html[data-theme="light"] .pricing-page .plans{background:#e9f0f8!important;color
 html[data-theme="light"] .pricing-page .plans h2,html[data-theme="light"] .pricing-page .compare th,html[data-theme="light"] .pricing-page .compare td,html[data-theme="light"] .pricing-page .compare tr:has(th[scope=rowgroup]) th{color:#182130!important}
 html[data-theme="light"] .pricing-page .compare th,html[data-theme="light"] .pricing-page .compare td{border-color:#b9c7d6!important}
 html[data-theme="light"] .pricing-page .plans .pro-gold,html[data-theme="light"] .pricing-page .compare .pro-heading,html[data-theme="light"] .pricing-page .compare td:last-child{color:#7a5000!important}
+
+/* Free & Pro page: Features coming soon. */
+.coming-soon{padding:56px 0 64px}
+.coming-soon h2{margin:0 0 24px;font-size:clamp(2rem,4.5vw,3.4rem);letter-spacing:-.05em;line-height:1.05}
+.soon-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.soon-list li{padding:22px;border-radius:22px;border:1px solid #3d5470;background:#16283f;color:#fff}
+.soon-list h3{margin:0 0 6px;font-size:1.15rem;letter-spacing:-.02em;color:inherit}
+.soon-list p{margin:0;line-height:1.5;color:#c5d2e1}
+html[data-theme="light"] .soon-list li{background:#fff;border-color:#b9c7d6;color:#182130}
+html[data-theme="light"] .coming-soon h2,html[data-theme="light"] .soon-list h3{color:#182130!important}
+html[data-theme="light"] .soon-list p{color:#43556a!important}
+html[data-theme="dark"] .coming-soon h2,html[data-theme="dark"] .soon-list h3{color:#fff!important}
+html[data-theme="dark"] .soon-list p{color:#c5d2e1!important}
