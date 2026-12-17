@@ -111,3 +111,11 @@ html[data-theme="dark"] .soon-list p{color:#c5d2e1!important}
  .nav-qr-side{display:flex;flex-direction:column;gap:10px;width:120px;color:#10223f;font-size:13px;font-weight:650;line-height:1.3;text-align:left}
  .nav-qr-side img{width:44px;height:44px;border-radius:11px}
 }
+
+/* iPhone Duo slides: the section is only as tall as the slide in view, and the
+   rotated frame can be wider than its box (a11y.js caps images at 100%). */
+#top .duo-slides{align-items:flex-start;overflow-y:hidden;transition:height .3s ease}
+#top #duo-status .duo-bezel,#top #duo-points-programs .duo-bezel{max-width:none!important}
+@media (prefers-reduced-motion:reduce){#top .duo-slides{transition:none}}
+#top .duo-optimized{display:inline-flex;align-items:center;gap:8px;margin:4px 0 6px;padding:6px 14px;border:1px solid #8fb0ef;border-radius:999px;background:#0c2152!important;color:#fff!important;font-size:.85rem;font-weight:700;letter-spacing:.01em}
+#top .duo-optimized::before{content:"";width:8px;height:8px;border-radius:50%;background:#f2c777}
