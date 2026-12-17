@@ -6,9 +6,23 @@
     : { skip: 'Skip to main content', newWindow: ' (opens in a new window)' };
 
   const nativeThemeControl = document.querySelector('.theme-toggle');
-  let dark = false;
-  try { dark = localStorage.getItem('cardwing-theme') === 'dark'; } catch (_) {}
+  // A saved moon/sun choice wins; otherwise follow the device's light or dark setting.
+  const savedTheme = () => { try { return localStorage.getItem('cardwing-theme'); } catch (_) { return null; } };
+  const systemDark = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+  const saved = savedTheme();
+  const dark = saved === 'dark' || (saved !== 'light' && !!(systemDark && systemDark.matches));
   document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+  const themeListeners = [];
+  if (systemDark) {
+    const follow = (event) => {
+      const s = savedTheme();
+      if (s === 'dark' || s === 'light') return;
+      document.documentElement.dataset.theme = event.matches ? 'dark' : 'light';
+      themeListeners.forEach((fn) => fn());
+    };
+    if (systemDark.addEventListener) systemDark.addEventListener('change', follow);
+    else if (systemDark.addListener) systemDark.addListener(follow);
+  }
 
   const style = document.createElement('style');
   style.textContent = `
@@ -27,10 +41,10 @@
     @media (prefers-reduced-motion:reduce){.a11y-theme,.theme-toggle,.a11y-theme::before,.theme-toggle::before{transition:none!important}}
     html.a11y-themed[data-theme="light"]{color-scheme:light}html.a11y-themed[data-theme="dark"]{color-scheme:dark}
     html.a11y-themed[data-theme="light"] body{background:#f6f8fb!important;color:#182130!important}html.a11y-themed[data-theme="dark"] body{background:#080b12!important;color:#f7f8fc!important}
-    html.a11y-themed[data-theme="light"] header,html.a11y-themed[data-theme="light"] footer,html.a11y-themed[data-theme="light"] .top,html.a11y-themed[data-theme="light"] .footer,html.a11y-themed[data-theme="light"] .faq,html.a11y-themed[data-theme="light"] .details,html.a11y-themed[data-theme="light"] .airport-list,html.a11y-themed[data-theme="light"] .airport-panel-head,html.a11y-themed[data-theme="light"] .provider-group,html.a11y-themed[data-theme="light"] .condition-card{background:#fff!important;color:#182130!important;border-color:#b8c7d8!important}
-    html.a11y-themed[data-theme="light"] p,html.a11y-themed[data-theme="light"] .note,html.a11y-themed[data-theme="light"] .faq-intro,html.a11y-themed[data-theme="light"] .footer{color:#43556a!important}html.a11y-themed[data-theme="light"] a{color:#0057b8!important}
-    html.a11y-themed[data-theme="dark"] header,html.a11y-themed[data-theme="dark"] footer,html.a11y-themed[data-theme="dark"] .top,html.a11y-themed[data-theme="dark"] .footer,html.a11y-themed[data-theme="dark"] .faq,html.a11y-themed[data-theme="dark"] .details,html.a11y-themed[data-theme="dark"] .airport-list,html.a11y-themed[data-theme="dark"] .airport-panel-head,html.a11y-themed[data-theme="dark"] .provider-group,html.a11y-themed[data-theme="dark"] .condition-card{background:#111722!important;color:#f7f8fc!important;border-color:#526275!important}
-    html.a11y-themed[data-theme="dark"] p,html.a11y-themed[data-theme="dark"] .note,html.a11y-themed[data-theme="dark"] .faq-intro,html.a11y-themed[data-theme="dark"] .footer{color:#c5d2e1!important}html.a11y-themed[data-theme="dark"] a{color:#9bc5ff!important}
+    html.a11y-themed[data-theme="light"] header,html.a11y-themed[data-theme="light"] footer:not(.cw-footer),html.a11y-themed[data-theme="light"] .top,html.a11y-themed[data-theme="light"] .footer:not(.cw-footer),html.a11y-themed[data-theme="light"] .faq,html.a11y-themed[data-theme="light"] .details,html.a11y-themed[data-theme="light"] .airport-list,html.a11y-themed[data-theme="light"] .airport-panel-head,html.a11y-themed[data-theme="light"] .provider-group,html.a11y-themed[data-theme="light"] .condition-card{background:#fff!important;color:#182130!important;border-color:#b8c7d8!important}
+    html.a11y-themed[data-theme="light"] p:not(.cw-footer p),html.a11y-themed[data-theme="light"] .note,html.a11y-themed[data-theme="light"] .faq-intro,html.a11y-themed[data-theme="light"] .footer:not(.cw-footer){color:#43556a!important}html.a11y-themed[data-theme="light"] a:not(.cw-footer a){color:#0057b8!important}
+    html.a11y-themed[data-theme="dark"] header,html.a11y-themed[data-theme="dark"] footer:not(.cw-footer),html.a11y-themed[data-theme="dark"] .top,html.a11y-themed[data-theme="dark"] .footer:not(.cw-footer),html.a11y-themed[data-theme="dark"] .faq,html.a11y-themed[data-theme="dark"] .details,html.a11y-themed[data-theme="dark"] .airport-list,html.a11y-themed[data-theme="dark"] .airport-panel-head,html.a11y-themed[data-theme="dark"] .provider-group,html.a11y-themed[data-theme="dark"] .condition-card{background:#111722!important;color:#f7f8fc!important;border-color:#526275!important}
+    html.a11y-themed[data-theme="dark"] p:not(.cw-footer p),html.a11y-themed[data-theme="dark"] .note,html.a11y-themed[data-theme="dark"] .faq-intro,html.a11y-themed[data-theme="dark"] .footer:not(.cw-footer){color:#c5d2e1!important}html.a11y-themed[data-theme="dark"] a:not(.cw-footer a){color:#9bc5ff!important}
     html.a11y-themed[data-theme="light"] .airport-list button{background:#fff!important;color:#182130!important;border-color:#c2cedb!important}html.a11y-themed[data-theme="light"] .airport-list button b{color:#725000!important;background:#f8e6b4!important}html.a11y-themed[data-theme="light"] .airport-list button small,html.a11y-themed[data-theme="light"] .airport-city{color:#344b63!important}html.a11y-themed[data-theme="light"] #status{background:#fff!important;color:#182130!important;border:1px solid #aab9c9}
     html.a11y-themed[data-theme="dark"] .airport-list button{background:#16283f!important;color:#f7f8fc!important;border-color:#526275!important}html.a11y-themed[data-theme="dark"] .airport-list button b{color:#ffe188!important;background:#263a52!important}html.a11y-themed[data-theme="dark"] .airport-list button small,html.a11y-themed[data-theme="dark"] .airport-city{color:#d6e2f0!important}html.a11y-themed[data-theme="dark"] #status{background:#111722!important;color:#f7f8fc!important;border:1px solid #526275}
     html.a11y-themed main>h1{width:max-content;max-width:calc(100% - 48px);padding:.18em .28em;border-radius:.18em;background:#fffffff0!important;color:#10233b!important;text-shadow:none!important}html.a11y-themed main>p:not(#status):not(.note){width:max-content;max-width:calc(100% - 52px);padding:.22rem .35rem;border-radius:.35rem;background:#ffffffe8!important;color:#10233b!important;text-shadow:none!important}
@@ -73,6 +87,7 @@
       });
       header.append(toggle);
       render();
+      themeListeners.push(render);
     }
   }
 

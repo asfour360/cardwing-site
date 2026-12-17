@@ -24,14 +24,14 @@
       canonical: '/fr/pricing/', en: '/pricing/', fr: '/fr/pricing/'
     },
     '/support/': {
-      title: 'Cardwing Support — Help with Cards, Lounges & Credits',
+      title: 'Cardwing Help — Cards, Lounges, Trips & Credits',
       description: 'Get help with Cardwing, including credit card benefits, airport lounge search, account-free use, privacy and contacting support.',
-      canonical: '/support/'
+      canonical: '/support/', en: '/support/', fr: '/fr/help/'
     },
     '/fr/help/': {
-      title: 'Assistance Cardwing — Cartes, salons et crédits',
+      title: 'Aide Cardwing — Cartes, salons, voyages et crédits',
       description: 'Obtenez de l’aide avec Cardwing : avantages de cartes, recherche de salons, utilisation sans compte, confidentialité et assistance.',
-      canonical: '/fr/help/'
+      canonical: '/fr/help/', en: '/support/', fr: '/fr/help/'
     },
     '/privacy/': { canonical: '/privacy/' },
     '/terms/': { canonical: '/terms/' }
