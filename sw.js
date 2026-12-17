@@ -1,14 +1,15 @@
 // Cardwing service worker: makes the site installable and usable offline.
 // Only same-origin GET requests are handled. Map tiles, Leaflet, weather and
 // other cross-origin requests go straight to the network, untouched.
-const VERSION = 'cardwing-v1';
+const VERSION = 'cardwing-v2';
 const SHELL = [
   '/', '/fr/', '/airports/', '/fr/airports/', '/pricing/', '/fr/pricing/',
-  '/help/', '/fr/help/', '/404.html', '/fr/404.html',
-  '/site.css', '/a11y.js', '/seo.js', '/pwa.js',
+  '/support/', '/fr/help/', '/404.html', '/fr/404.html',
+  '/site.css', '/footer.css', '/a11y.js', '/seo.js', '/pwa.js',
   '/manifest.webmanifest', '/manifest-fr.webmanifest',
   '/favicon.svg', '/Cardwing-social-profile.png',
-  '/icons/icon-192.png', '/icons/icon-512.png', '/icons/apple-touch-icon.png'
+  '/icons/icon-192.png', '/icons/icon-512.png', '/icons/apple-touch-icon.png',
+  '/website-assets/fonts/caveat-footer.woff2', '/website-assets/app-store-qr.svg'
 ];
 
 self.addEventListener('install', (event) => {
