@@ -103,3 +103,15 @@ html[data-theme="dark"] .soon-list p{color:#c5d2e1!important}
 #top .ticket-benefits li{color:#fff!important}
 #top .ticket-benefits li::before{background:#f2c777!important;color:#10223f!important}
 #top .ticket-stack-layer{background:linear-gradient(110deg,#0c2152,#164cae)!important;border-color:#8fb0ef80!important}
+
+/* Get the app: on computers, hovering or focusing the button shows a QR code to the App Store with the app icon. */
+.nav-qr{display:none}
+@media (hover:hover) and (pointer:fine) and (min-width:900px){
+ .nav-download{position:relative}
+ .nav-download:hover .nav-qr,.nav-download:focus-visible .nav-qr{display:flex}
+ .nav-qr{position:absolute;top:calc(100% + 12px);right:0;align-items:center;gap:14px;padding:14px;border-radius:20px;background:#fff;border:1px solid #b9c7d6;box-shadow:0 14px 40px #0b1d4a40;white-space:normal;cursor:pointer;z-index:2}
+ .nav-qr:before{content:"";position:absolute;top:-14px;left:0;right:0;height:14px}
+ .nav-qr-code{display:block;width:104px;height:104px;border-radius:6px}
+ .nav-qr-side{display:flex;flex-direction:column;gap:10px;width:120px;color:#10223f;font-size:13px;font-weight:650;line-height:1.3;text-align:left}
+ .nav-qr-side img{width:44px;height:44px;border-radius:11px}
+}
