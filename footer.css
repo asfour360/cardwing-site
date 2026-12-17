@@ -61,3 +61,11 @@ html[data-theme="dark"] .cw-footer{--f-bg:#080b12;--f-ink:#f7f8fc;--f-link:#b9c5
  .ticket-stack,.pro-ticket{max-width:100%}
  .cw-f-inner{width:auto!important;margin-left:max(20px,env(safe-area-inset-left))!important;margin-right:max(20px,env(safe-area-inset-right))!important}
 }
+
+/* Free & Pro page: the Compare Free and Pro section follows light and dark mode. */
+html[data-theme="dark"] .pricing-page .plans{background:#16283f!important;color:#fff!important}
+html[data-theme="dark"] .pricing-page .compare th,html[data-theme="dark"] .pricing-page .compare td{border-color:#3d5470!important}
+html[data-theme="light"] .pricing-page .plans{background:#e9f0f8!important;color:#182130!important}
+html[data-theme="light"] .pricing-page .plans h2,html[data-theme="light"] .pricing-page .compare th,html[data-theme="light"] .pricing-page .compare td,html[data-theme="light"] .pricing-page .compare tr:has(th[scope=rowgroup]) th{color:#182130!important}
+html[data-theme="light"] .pricing-page .compare th,html[data-theme="light"] .pricing-page .compare td{border-color:#b9c7d6!important}
+html[data-theme="light"] .pricing-page .plans .pro-gold,html[data-theme="light"] .pricing-page .compare .pro-heading,html[data-theme="light"] .pricing-page .compare td:last-child{color:#7a5000!important}
