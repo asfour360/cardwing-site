@@ -19,8 +19,12 @@
     img,svg,video,canvas{max-width:100%}
     @media (max-width:480px){header nav,.links,.footer-links{gap:.75rem!important}table{display:block;max-width:100%;overflow-x:auto}input,select,textarea{max-width:100%}}
     @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
-    .a11y-theme{display:inline-grid;place-items:center;width:44px;min-height:44px;padding:0;border:1px solid currentColor;border-radius:50%;background:transparent;color:inherit;font:inherit;cursor:pointer}
-    .a11y-theme:hover{background:color-mix(in srgb,currentColor 10%,transparent)}
+    .a11y-theme,.theme-toggle{position:relative;display:inline-flex!important;align-items:center!important;width:54px!important;min-width:54px!important;height:32px!important;min-height:32px!important;padding:3px!important;border:1px solid #8ba1b8!important;border-radius:999px!important;background:#e8f1fb!important;color:transparent!important;font:inherit;cursor:pointer;box-shadow:inset 0 1px 2px #13233a24;transition:background-color .24s ease,border-color .24s ease,box-shadow .24s ease}
+    .a11y-theme::before,.theme-toggle::before{content:"☀";display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#fff;color:#a15b00;font-size:15px;line-height:1;box-shadow:0 1px 4px #13233a42;transform:translateX(0);transition:transform .28s cubic-bezier(.2,.9,.3,1.15),background-color .24s ease,color .24s ease}
+    html[data-theme="dark"] .a11y-theme,html[data-theme="dark"] .theme-toggle{background:#172c46!important;border-color:#7291b0!important;box-shadow:inset 0 1px 2px #0008,0 0 0 1px #98c7ff1f}
+    html[data-theme="dark"] .a11y-theme::before,html[data-theme="dark"] .theme-toggle::before{content:"☾";background:#f4c966;color:#14243a;transform:translateX(22px)}
+    .a11y-theme:hover,.theme-toggle:hover{box-shadow:inset 0 1px 2px #13233a24,0 0 0 3px #92bbed36}.theme-toggle svg{display:none!important}
+    @media (prefers-reduced-motion:reduce){.a11y-theme,.theme-toggle,.a11y-theme::before,.theme-toggle::before{transition:none!important}}
     html.a11y-themed[data-theme="light"]{color-scheme:light}html.a11y-themed[data-theme="dark"]{color-scheme:dark}
     html.a11y-themed[data-theme="light"] body{background:#f6f8fb!important;color:#182130!important}html.a11y-themed[data-theme="dark"] body{background:#080b12!important;color:#f7f8fc!important}
     html.a11y-themed[data-theme="light"] header,html.a11y-themed[data-theme="light"] footer,html.a11y-themed[data-theme="light"] .top,html.a11y-themed[data-theme="light"] .footer,html.a11y-themed[data-theme="light"] .faq,html.a11y-themed[data-theme="light"] .details,html.a11y-themed[data-theme="light"] .airport-list,html.a11y-themed[data-theme="light"] .airport-panel-head,html.a11y-themed[data-theme="light"] .provider-group,html.a11y-themed[data-theme="light"] .condition-card{background:#fff!important;color:#182130!important;border-color:#b8c7d8!important}
@@ -31,6 +35,10 @@
     html.a11y-themed[data-theme="dark"] .airport-list button{background:#16283f!important;color:#f7f8fc!important;border-color:#526275!important}html.a11y-themed[data-theme="dark"] .airport-list button b{color:#ffe188!important;background:#263a52!important}html.a11y-themed[data-theme="dark"] .airport-list button small,html.a11y-themed[data-theme="dark"] .airport-city{color:#d6e2f0!important}html.a11y-themed[data-theme="dark"] #status{background:#111722!important;color:#f7f8fc!important;border:1px solid #526275}
     html.a11y-themed main>h1{width:max-content;max-width:calc(100% - 48px);padding:.18em .28em;border-radius:.18em;background:#fffffff0!important;color:#10233b!important;text-shadow:none!important}html.a11y-themed main>p:not(#status):not(.note){width:max-content;max-width:calc(100% - 52px);padding:.22rem .35rem;border-radius:.35rem;background:#ffffffe8!important;color:#10233b!important;text-shadow:none!important}
     html.a11y-themed[data-theme="dark"] #map{background:#080b12!important}html.a11y-themed[data-theme="dark"] .leaflet-tile-pane{filter:brightness(.52) saturate(.72) contrast(1.12)!important}html.a11y-themed[data-theme="dark"] .leaflet-control-attribution{background:#080b12e8!important;color:#d6e2f0!important}
+    .travel-still-life{background:#fff}.travel-still-life .travel-bg{transition:opacity .24s ease}.travel-still-life .travel-bg--dark{display:none}.travel-still-life .travel-phone{display:block!important;z-index:3!important;left:60%!important;opacity:1!important;visibility:visible!important}html[data-theme="dark"] .travel-still-life{background:#080b12!important}html[data-theme="dark"] .travel-still-life .travel-bg--light{display:none}html[data-theme="dark"] .travel-still-life .travel-bg--dark{display:block}@media (prefers-reduced-motion:reduce){.travel-still-life .travel-bg{transition:none}}
+    /* Airport explorer: high-contrast controls and consistently scannable results. */
+    #search{border:2px solid #8eabc8!important;background:#0d1c2df7!important;color:#fff!important;caret-color:#f2c777}#search::placeholder{color:#c1d0df}#search:focus{border-color:#f2c777!important;box-shadow:0 0 0 4px #f2c77742,0 12px 30px #0008!important;outline:0}.airport-list{border-color:#607a96!important;background:#0d1c2df7!important;scrollbar-color:#9db4c9 #12243a}.airport-list button{min-height:58px!important;border:1px solid #42607b!important;background:#13273bf5!important;color:#f7fbff!important}.airport-list button:hover{transform:translateY(-1px);box-shadow:0 6px 18px #0005}.airport-list button[aria-pressed=true]{border-color:#f2c777!important;background:#284866!important;box-shadow:inset 3px 0 #f2c777}.airport-list button small{color:#dbe8f5!important}.airport-list button b{background:#1d3a56!important;color:#ffe18b!important}.details{border-color:#6e8ba7!important;background:#0b1828fa!important}.airport-panel-head{background:#15304afc!important}.note{border:1px solid #607a9680!important;background:#081525e8!important;color:#e1ecf6!important}.note a{color:#d8eaff!important}.leaflet-control-zoom a{border-color:#5f7992!important;background:#0d1c2df4!important;color:#f7fbff!important}.leaflet-control-zoom a:hover{background:#254762!important}@media(min-width:701px){main>h1,main>p:not(#status):not(.note){left:32px}#search,#status{left:32px}.layout{left:32px}.airport-list{width:292px!important}.details:has(.lounges){right:28px!important;width:min(448px,38vw)!important}}@media(max-width:700px){.airport-list button{min-height:54px!important}}
+    html[data-theme="light"] #search{background:#fff!important;color:#182130!important;border-color:#6685a4!important}html[data-theme="light"] #search::placeholder{color:#526174}html[data-theme="light"] .airport-list{background:#f8fbff!important;border-color:#98adc1!important;scrollbar-color:#6f89a2 #e8f0f8}html[data-theme="light"] .airport-list button{background:#fff!important;color:#182130!important;border-color:#bdcddd!important}html[data-theme="light"] .airport-list button b{background:#e5f0fa!important;color:#5a4100!important}html[data-theme="light"] .airport-list button small{color:#405872!important}html[data-theme="light"] .airport-list button[aria-pressed=true]{background:#e7f2fc!important;border-color:#8b5f00!important}html[data-theme="light"] .details{background:#fff!important;border-color:#98adc1!important}html[data-theme="light"] .airport-panel-head{background:#edf5fc!important}html[data-theme="light"] .note{background:#fff!important;color:#344b63!important;border-color:#98adc1!important}html[data-theme="light"] .note a{color:#0057b8!important}html[data-theme="light"] .leaflet-control-zoom a{background:#fff!important;color:#182130!important;border-color:#98adc1!important}
   `;
   document.head.append(style);
 
@@ -53,7 +61,7 @@
       toggle.className = 'a11y-theme';
       const render = () => {
         const isDark = document.documentElement.dataset.theme === 'dark';
-        toggle.textContent = isDark ? '☀' : '◐';
+        toggle.textContent = '';
         toggle.setAttribute('aria-label', isDark ? (french ? 'Utiliser le thème clair' : 'Use light theme') : (french ? 'Utiliser le thème sombre' : 'Use dark theme'));
         toggle.setAttribute('aria-pressed', String(isDark));
       };
@@ -73,6 +81,25 @@
       const label = (link.textContent || '').trim();
       if (label) link.setAttribute('aria-label', label + copy.newWindow);
     }
+  });
+
+  // The footer still life has a separate dark backdrop; its phone and card layers remain unchanged.
+  document.querySelectorAll('.travel-still-life .travel-bg').forEach((image) => {
+    if (image.dataset.themeReady) return;
+    image.classList.add('travel-bg--light');
+    const darkImage = image.cloneNode();
+    darkImage.className = 'travel-bg travel-bg--dark';
+    darkImage.src = '/website-assets/cardwing-footer-airpods-dark.jpg';
+    darkImage.alt = '';
+    image.after(darkImage);
+    image.dataset.themeReady = 'true';
+  });
+
+  // Keep the App Store call-to-action concise and consistent in every header.
+  document.querySelectorAll('a.nav-download, a.download').forEach((link) => {
+    if (!/apps\.apple\.com\//.test(link.href)) return;
+    link.textContent = '📲 App';
+    link.setAttribute('aria-label', french ? 'Ouvrir Cardwing dans l’App Store' : 'Open Cardwing in the App Store');
   });
 
   document.querySelectorAll('label[for]').forEach((label) => {
@@ -96,5 +123,14 @@
     document.querySelectorAll('a[href="/support/"]').forEach((link) => {
       link.href = '/fr/help/';
     });
+  }
+
+  // Load route-specific canonical, language and snippet metadata for search engines.
+  if (!document.querySelector('script[data-cardwing-seo]')) {
+    const seo = document.createElement('script');
+    seo.src = '/seo.js';
+    seo.defer = true;
+    seo.dataset.cardwingSeo = 'true';
+    document.head.append(seo);
   }
 })();
