@@ -226,3 +226,7 @@ html[data-theme] #top .plans p.plan-note{color:#e3ecff!important}
 html[data-theme] #top .plans .pro-gold,html[data-theme] #top .plans .pro-heading,html[data-theme] #top .plans td:last-child{color:#f2c777!important}
 html[data-theme] #top .plans td:last-child{font-weight:700}
 html[data-theme] #top .plans .compare th,html[data-theme] #top .plans .compare td{border-color:#ffffff38!important}
+
+/* Labels and intros on the blue glass panels stay near-white in both modes (WCAG AA). */
+html[data-theme] #top :is(.gallery-block,.duo-showcase,.privacy-feature,.widget-gallery) :is(.kicker,.privacy-eyebrow,.story-intro,.block-sub,.duo-optimized),html[data-theme] #top :is(.gallery-block,.duo-showcase,.privacy-feature,.widget-gallery)>p,html[data-theme] #top :is(.gallery-block,.duo-showcase,.widget-gallery)>.wrap>p{color:#eef5ff!important}
+html[data-theme] #top :is(.gallery-block,.duo-showcase,.privacy-feature,.widget-gallery) p .pro-gold{color:#f6d899!important}

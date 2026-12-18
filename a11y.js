@@ -42,9 +42,9 @@
     html.a11y-themed[data-theme="light"]{color-scheme:light}html.a11y-themed[data-theme="dark"]{color-scheme:dark}
     html.a11y-themed[data-theme="light"] body{background:#f6f8fb!important;color:#182130!important}html.a11y-themed[data-theme="dark"] body{background:#080b12!important;color:#f7f8fc!important}
     html.a11y-themed[data-theme="light"] header,html.a11y-themed[data-theme="light"] footer:not(.cw-footer),html.a11y-themed[data-theme="light"] .top,html.a11y-themed[data-theme="light"] .footer:not(.cw-footer),html.a11y-themed[data-theme="light"] .faq,html.a11y-themed[data-theme="light"] .details,html.a11y-themed[data-theme="light"] .airport-list,html.a11y-themed[data-theme="light"] .airport-panel-head,html.a11y-themed[data-theme="light"] .provider-group,html.a11y-themed[data-theme="light"] .condition-card{background:#fff!important;color:#182130!important;border-color:#b8c7d8!important}
-    html.a11y-themed[data-theme="light"] p:not(.cw-footer p),html.a11y-themed[data-theme="light"] .note,html.a11y-themed[data-theme="light"] .faq-intro,html.a11y-themed[data-theme="light"] .footer:not(.cw-footer){color:#43556a!important}html.a11y-themed[data-theme="light"] a:not(.cw-footer a):not(.nav-download,.download,.showcase-download,.plan-action,.help-contact-button,.app-store-badge,.store-badge-bottom){color:#0057b8!important}html.a11y-themed a.nav-download:not(.cw-footer a),html.a11y-themed a.download:not(.cw-footer a),html.a11y-themed a.showcase-download:not(.cw-footer a),html.a11y-themed a.plan-action:not(.cw-footer a),html.a11y-themed a.help-contact-button:not(.cw-footer a){color:#fff!important;background-color:#0066cc!important}html.a11y-themed a.nav-download:hover,html.a11y-themed a.download:hover,html.a11y-themed a.showcase-download:hover,html.a11y-themed a.plan-action:hover,html.a11y-themed a.help-contact-button:hover{background-color:#0052a8!important}html.a11y-themed a.nav-download,html.a11y-themed a.plan-action,html.a11y-themed a.showcase-download,html.a11y-themed a.help-contact-button{transition:background-color .2s ease,transform .2s ease}html.a11y-themed a.nav-download:active,html.a11y-themed a.plan-action:active,html.a11y-themed a.showcase-download:active{transform:scale(.97)}
+    html.a11y-themed[data-theme="light"] p:not(.cw-footer p),html.a11y-themed[data-theme="light"] .note,html.a11y-themed[data-theme="light"] .faq-intro,html.a11y-themed[data-theme="light"] .footer:not(.cw-footer){color:#43556a!important}html.a11y-themed[data-theme="light"] a:not(.cw-footer a,.nav-sheet a,.language-switch a[aria-current]):not(.nav-download,.download,.showcase-download,.plan-action,.help-contact-button,.app-store-badge,.store-badge-bottom){color:#0057b8!important}html.a11y-themed a.nav-download:not(.cw-footer a),html.a11y-themed a.download:not(.cw-footer a),html.a11y-themed a.showcase-download:not(.cw-footer a),html.a11y-themed a.plan-action:not(.cw-footer a),html.a11y-themed a.help-contact-button:not(.cw-footer a){color:#fff!important;background-color:#0066cc!important}html.a11y-themed a.nav-download:hover,html.a11y-themed a.download:hover,html.a11y-themed a.showcase-download:hover,html.a11y-themed a.plan-action:hover,html.a11y-themed a.help-contact-button:hover{background-color:#0052a8!important}html.a11y-themed a.nav-download,html.a11y-themed a.plan-action,html.a11y-themed a.showcase-download,html.a11y-themed a.help-contact-button{transition:background-color .2s ease,transform .2s ease}html.a11y-themed a.nav-download:active,html.a11y-themed a.plan-action:active,html.a11y-themed a.showcase-download:active{transform:scale(.97)}
     html.a11y-themed[data-theme="dark"] header,html.a11y-themed[data-theme="dark"] footer:not(.cw-footer),html.a11y-themed[data-theme="dark"] .top,html.a11y-themed[data-theme="dark"] .footer:not(.cw-footer),html.a11y-themed[data-theme="dark"] .faq,html.a11y-themed[data-theme="dark"] .details,html.a11y-themed[data-theme="dark"] .airport-list,html.a11y-themed[data-theme="dark"] .airport-panel-head,html.a11y-themed[data-theme="dark"] .provider-group,html.a11y-themed[data-theme="dark"] .condition-card{background:#111722!important;color:#f7f8fc!important;border-color:#526275!important}
-    html.a11y-themed[data-theme="dark"] p:not(.cw-footer p),html.a11y-themed[data-theme="dark"] .note,html.a11y-themed[data-theme="dark"] .faq-intro,html.a11y-themed[data-theme="dark"] .footer:not(.cw-footer){color:#c5d2e1!important}html.a11y-themed[data-theme="dark"] a:not(.cw-footer a):not(.nav-download,.download,.showcase-download,.plan-action,.help-contact-button,.app-store-badge,.store-badge-bottom){color:#9bc5ff!important}
+    html.a11y-themed[data-theme="dark"] p:not(.cw-footer p),html.a11y-themed[data-theme="dark"] .note,html.a11y-themed[data-theme="dark"] .faq-intro,html.a11y-themed[data-theme="dark"] .footer:not(.cw-footer){color:#c5d2e1!important}html.a11y-themed[data-theme="dark"] a:not(.cw-footer a,.nav-sheet a,.language-switch a[aria-current]):not(.nav-download,.download,.showcase-download,.plan-action,.help-contact-button,.app-store-badge,.store-badge-bottom){color:#9bc5ff!important}
     html.a11y-themed[data-theme="light"] .airport-list button{background:#fff!important;color:#182130!important;border-color:#c2cedb!important}html.a11y-themed[data-theme="light"] .airport-list button b{color:#725000!important;background:#f8e6b4!important}html.a11y-themed[data-theme="light"] .airport-list button small,html.a11y-themed[data-theme="light"] .airport-city{color:#344b63!important}html.a11y-themed[data-theme="light"] #status{background:#fff!important;color:#182130!important;border:1px solid #aab9c9}
     html.a11y-themed[data-theme="dark"] .airport-list button{background:#16283f!important;color:#f7f8fc!important;border-color:#526275!important}html.a11y-themed[data-theme="dark"] .airport-list button b{color:#ffe188!important;background:#263a52!important}html.a11y-themed[data-theme="dark"] .airport-list button small,html.a11y-themed[data-theme="dark"] .airport-city{color:#d6e2f0!important}html.a11y-themed[data-theme="dark"] #status{background:#111722!important;color:#f7f8fc!important;border:1px solid #526275}
     html.a11y-themed main>h1{width:max-content;max-width:calc(100% - 48px);padding:.18em .28em;border-radius:.18em;background:#fffffff0!important;color:#10233b!important;text-shadow:none!important}html.a11y-themed main>p:not(#status):not(.note){width:max-content;max-width:calc(100% - 52px);padding:.22rem .35rem;border-radius:.35rem;background:#ffffffe8!important;color:#10233b!important;text-shadow:none!important}
@@ -57,10 +57,32 @@
     html.a11y-themed[data-theme="light"] .pricing-hero h1 .pro-gold{display:inline-block;padding:0 .16em .04em;border-radius:.2em;background:#f2c777;color:#10223f!important;line-height:1.05}
     html.theme-anim body,html.theme-anim *,html.theme-anim *::before,html.theme-anim *::after{transition:background-color .4s ease,color .4s ease,border-color .4s ease,fill .4s ease,stroke .4s ease,box-shadow .4s ease!important}
     @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+    body.ap-page header .language-switch{display:inline-flex;gap:10px}body.ap-page header .language-switch a{opacity:.72}body.ap-page header .language-switch a[aria-current]{color:inherit!important;opacity:1}
+    .nav-menu,.nav-sheet{display:none}
+    @media (max-width:560px){
+      header .links>a:not(:first-child),header .links>.language-switch,body.ap-page header nav>a:not(:first-child),body.ap-page header nav>.language-switch{display:none!important}
+      body.ap-page header nav{flex:1;overflow:visible}
+      .nav-menu{display:inline-flex;align-items:center;justify-content:center;flex:0 0 40px;width:40px;height:40px;margin:0 -4px 0 0;padding:0;border:0;border-radius:12px;background:transparent;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+      .nav-menu:focus-visible{outline:3px solid #f2a900;outline-offset:2px}
+      .nav-menu i,.nav-menu i:before,.nav-menu i:after{display:block;position:relative;width:18px;height:2px;border-radius:2px;background:currentColor;transition:transform .26s cubic-bezier(.2,.9,.3,1.1),background-color .2s ease}
+      .nav-menu i:before,.nav-menu i:after{content:"";position:absolute;left:0}.nav-menu i:before{top:-6px}.nav-menu i:after{top:6px}
+      .menu-open .nav-menu i{background:transparent}.menu-open .nav-menu i:before{transform:translateY(6px) rotate(45deg)}.menu-open .nav-menu i:after{transform:translateY(-6px) rotate(-45deg)}
+      .nav-sheet{display:flex;flex-direction:column;position:absolute;z-index:60;top:calc(100% + 8px);right:0;min-width:200px;padding:8px;border:1px solid #d7e1ec;border-radius:18px;background:#fff;box-shadow:0 18px 44px #10223f33;opacity:0;visibility:hidden;pointer-events:none;transform:translateY(-6px) scale(.97);transform-origin:top right;transition:opacity .18s ease,transform .24s cubic-bezier(.2,.9,.3,1.1),visibility 0s linear .24s}
+      .menu-open .nav-sheet{opacity:1;visibility:visible;pointer-events:auto;transform:none;transition:opacity .18s ease,transform .24s cubic-bezier(.2,.9,.3,1.1)}
+      html[data-theme] .nav-sheet a{display:flex;align-items:center;min-height:44px;padding:0 14px;border-radius:12px;color:#182130!important;font-size:16px;font-weight:700;text-decoration:none;opacity:1}
+      html[data-theme] .nav-sheet a:hover,html[data-theme] .nav-sheet a[aria-current]{background:#eef4fb}
+      .nav-sheet .nav-sheet-lang{display:flex;gap:6px;margin-top:4px;padding-top:6px;border-top:1px solid #e3eaf2}
+      html[data-theme] .nav-sheet .nav-sheet-lang a{flex:1;justify-content:center;min-height:40px;font-size:14px}
+      html[data-theme="dark"] .nav-sheet{background:#111a28;border-color:#2c3c52;box-shadow:0 18px 44px #000a}
+      html[data-theme="dark"] .nav-sheet a{color:#f2f6fb!important}
+      html[data-theme="dark"] .nav-sheet a:hover,html[data-theme="dark"] .nav-sheet a[aria-current]{background:#1c2a3e}
+      html[data-theme="dark"] .nav-sheet .nav-sheet-lang{border-color:#2c3c52}
+    }
+    @media (max-width:560px) and (prefers-reduced-motion:reduce){.nav-sheet,.menu-open .nav-sheet,.nav-menu i,.nav-menu i:before,.nav-menu i:after{transition:none!important}}
     @font-face{font-family:"Nunito";font-style:normal;font-weight:400 900;font-display:swap;src:url(/website-assets/fonts/nunito-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
     @font-face{font-family:"Nunito";font-style:normal;font-weight:400 900;font-display:swap;src:url(/website-assets/fonts/nunito-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
     /* Rounded type for headings, key titles and small controls only; body text keeps the system font. */
-    :is(h1,h2,h3,.kicker,.eyebrow,.soon-kicker,.cap-title,.ticket-tag,.ticket-amount,.ticket-savings,.ticket-switch label,.currency-switch label,.flipboard-controls label,.flipboard-controls button,.showcase-controls button,.duo-jump,.language-switch a,.links a,header nav a,.nav-name,.nav-download,.download,.plan-action,.help-contact-button,.w-pill,.fd-label b,.ap-tabs button,.ap-cardbtn,.ap-code,.legal-brand,.cw-footer h2){font-family:ui-rounded,"SF Pro Rounded","Nunito",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important}
+    :is(h1,h2,h3,.kicker,.eyebrow,.soon-kicker,.cap-title,.ticket-tag,.ticket-amount,.ticket-savings,.ticket-switch label,.currency-switch label,.flipboard-controls label,.flipboard-controls button,.showcase-controls button,.duo-jump,.language-switch a,.links a,header nav a,.nav-name,.nav-download,.download,.plan-action,.help-contact-button,.w-pill,.fd-label b,.ap-tabs button,.ap-cardbtn,.ap-code,.legal-brand,.cw-footer h2,.nav-sheet a){font-family:ui-rounded,"SF Pro Rounded","Nunito",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important}
   `;
   document.head.append(style);
 
@@ -98,6 +120,44 @@
       themeListeners.push(render);
     }
   }
+
+
+  // Phone menu: on narrow screens Airports, Help and the language switch move into a small menu.
+  (() => {
+    const header = document.querySelector('header.top') || document.querySelector('body.ap-page > header');
+    const nav = header && header.querySelector('nav');
+    if (!header || !nav || header.querySelector('.nav-menu')) return;
+    const links = [...nav.children].filter((el) => el.tagName === 'A').slice(1);
+    const langs = [...nav.querySelectorAll('.language-switch a')];
+    if (!links.length && !langs.length) return;
+    const sheet = document.createElement('div');
+    sheet.className = 'nav-sheet';
+    sheet.id = 'nav-sheet';
+    links.forEach((a) => { const c = a.cloneNode(true); c.removeAttribute('id'); sheet.append(c); });
+    if (langs.length) {
+      const row = document.createElement('div');
+      row.className = 'nav-sheet-lang';
+      langs.forEach((a) => row.append(a.cloneNode(true)));
+      sheet.append(row);
+    }
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'nav-menu';
+    btn.setAttribute('aria-controls', 'nav-sheet');
+    btn.setAttribute('aria-expanded', 'false');
+    btn.setAttribute('aria-label', french ? 'Menu' : 'Menu');
+    btn.innerHTML = '<i aria-hidden="true"></i>';
+    if (getComputedStyle(header).position === 'static') header.style.position = 'relative';
+    header.append(btn, sheet);
+    const set = (open) => {
+      header.classList.toggle('menu-open', open);
+      btn.setAttribute('aria-expanded', String(open));
+    };
+    btn.addEventListener('click', (e) => { e.stopPropagation(); set(!header.classList.contains('menu-open')); });
+    sheet.addEventListener('click', (e) => { if (e.target.closest('a')) set(false); });
+    document.addEventListener('click', (e) => { if (!header.contains(e.target)) set(false); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && header.classList.contains('menu-open')) { set(false); btn.focus(); } });
+  })();
 
   document.querySelectorAll('a[target="_blank"]').forEach((link) => {
     if (!link.getAttribute('aria-label')) {
