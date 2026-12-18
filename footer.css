@@ -160,15 +160,8 @@ html[data-theme="dark"] #top .soon-sub{color:#c5d2e1!important}
 
 /* One frosted-glass look for the home page panels, matching the footer. */
 #top .story .gallery-block,#top .story .gallery-block:has(>.screen-gallery),#top .story.duo-showcase,#top>.plans,#top .plans,#top .privacy-feature{background:rgba(255,255,255,.07)!important;border:1px solid #ffffff2e!important;-webkit-backdrop-filter:blur(20px) saturate(1.4);backdrop-filter:blur(20px) saturate(1.4);box-shadow:inset 0 1px 0 #ffffff1f,0 18px 44px #0b1d4a33}
-html[data-theme="light"] #top .story .gallery-block,html[data-theme="light"] #top .story .gallery-block:has(>.screen-gallery),html[data-theme="light"] #top .story.duo-showcase,html[data-theme="light"] #top .plans,html[data-theme="light"] #top .privacy-feature{background:rgba(232,241,251,.72)!important;border-color:#d5e2ef!important;box-shadow:inset 0 1px 0 #fff,0 18px 44px #244b7018;color:#182130!important}
-html[data-theme="light"] #top .story .gallery-block h3,html[data-theme="light"] #top .story.duo-showcase h2,html[data-theme="light"] #top .plans h2,html[data-theme="light"] #top .privacy-feature h3{color:#182130!important}
-html[data-theme="light"] #top .story .gallery-block p,html[data-theme="light"] #top .story.duo-showcase p:not(.duo-optimized),html[data-theme="light"] #top .plans p,html[data-theme="light"] #top .plans .plan-note,html[data-theme="light"] #top .privacy-feature p:last-child,html[data-theme="light"] #top .privacy-points,html[data-theme="light"] #top .story .screen-gallery figcaption,html[data-theme="light"] #top .widget-gallery figcaption{color:#43556a!important}
-html[data-theme="light"] #top .story .gallery-block .kicker,html[data-theme="light"] #top .story.duo-showcase .kicker,html[data-theme="light"] #top .privacy-feature .privacy-eyebrow{color:#32658c!important}
-html[data-theme="light"] #top .story .gallery-block .pro-gold,html[data-theme="light"] #top .plans .pro-gold{color:#7a5000!important}
-html[data-theme="light"] #top .plans .plan-action{background:#0066cc!important;color:#fff!important}
-html[data-theme="light"] #top .plans .compare th,html[data-theme="light"] #top .plans .compare td{border-color:#b9c7d6!important;color:#182130}
-html[data-theme="light"] #top .plans .compare .pro-heading{color:#7a5000!important}
-html[data-theme="light"] #top .privacy-feature .privacy-symbol{background:#dcecff!important;color:#22649a!important}
+html[data-theme="light"] #top .story .gallery-block,html[data-theme="light"] #top .story .gallery-block:has(>.screen-gallery),html[data-theme="light"] #top .story.duo-showcase,html[data-theme="light"] #top>.plans,html[data-theme="light"] #top .plans,html[data-theme="light"] #top .privacy-feature{background:radial-gradient(ellipse at 90% 10%,#4a7da5 0,transparent 58%),#285579!important;border-color:#7299b9!important}
+#top .story .gallery-block h3,#top .story.duo-showcase h2,#top .plans h2,#top .privacy-feature h3{color:#fff!important}
 /* Coming soon: Founder crest beside a wallet-style stack of feature cards. */
 #top .soon-stage{display:grid;grid-template-columns:minmax(220px,.8fr) minmax(0,1.4fr);gap:clamp(28px,5vw,72px);align-items:start;text-align:left;margin-top:8px}
 #top .soon-badge{margin:0;position:sticky;top:110px;display:flex;flex-direction:column;align-items:center;gap:18px;text-align:center}
