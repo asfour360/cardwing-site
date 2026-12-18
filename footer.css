@@ -60,11 +60,11 @@ html[data-theme="dark"] .cw-footer{--f-bg:#080b12;--f-ink:#f7f8fc;--f-link:#b9c5
 
 /* Free & Pro page: the Compare Free and Pro section follows light and dark mode. */
 html[data-theme="dark"] .pricing-page .plans{background:#16283f!important;color:#fff!important}
-html[data-theme="dark"] .pricing-page .compare th,html[data-theme="dark"] .pricing-page .compare td{border-color:#3d5470!important}
-html[data-theme="light"] .pricing-page .plans{background:#e9f0f8!important;color:#182130!important}
-html[data-theme="light"] .pricing-page .plans h2,html[data-theme="light"] .pricing-page .compare th,html[data-theme="light"] .pricing-page .compare td,html[data-theme="light"] .pricing-page .compare tr:has(th[scope=rowgroup]) th{color:#182130!important}
-html[data-theme="light"] .pricing-page .compare th,html[data-theme="light"] .pricing-page .compare td{border-color:#b9c7d6!important}
-html[data-theme="light"] .pricing-page .plans .pro-gold,html[data-theme="light"] .pricing-page .compare .pro-heading,html[data-theme="light"] .pricing-page .compare td:last-child{color:#7a5000!important}
+html[data-theme="dark"] .pricing-page .compare th,html[data-theme="dark"] .pricing-page .compare td{border-color:#ffffff38!important}
+html[data-theme="light"] .pricing-page .plans{color:#fff!important}
+html[data-theme="light"] .pricing-page .plans h2,html[data-theme="light"] .pricing-page .compare th,html[data-theme="light"] .pricing-page .compare td,html[data-theme="light"] .pricing-page .compare tr:has(th[scope=rowgroup]) th{color:#fff!important}
+html[data-theme="light"] .pricing-page .compare th,html[data-theme="light"] .pricing-page .compare td{border-color:#ffffff38!important}
+html[data-theme="light"] .pricing-page .plans .pro-gold,html[data-theme="light"] .pricing-page .compare .pro-heading,html[data-theme="light"] .pricing-page .compare td:last-child{color:#f2c777!important}
 
 /* Free & Pro page: Features coming soon. */
 .coming-soon{padding:56px 0 64px}
@@ -125,7 +125,7 @@ html[data-theme="dark"] .soon-list p{color:#c5d2e1!important}
 #top>.hero{z-index:1000}
 
 /* "Your wallet stays yours" uses the same blue panel as the other sections. */
-#top .privacy-feature{background:radial-gradient(ellipse at 90% 10%,#4a7da5 0,transparent 58%),#285579!important;border:1px solid #7299b9!important;color:#f7f8fc!important}
+#top .privacy-feature{background:radial-gradient(ellipse at 90% 10%,#2e5b82 0,transparent 58%),#285579!important;border:1px solid #7299b9!important;color:#f7f8fc!important}
 #top .privacy-feature h3{color:#f7f8fc!important}
 #top .privacy-feature p:last-child,#top .privacy-feature .privacy-points{color:#d5e3ef!important}
 #top .privacy-feature .privacy-eyebrow{color:#c6def2!important}
@@ -160,7 +160,7 @@ html[data-theme="dark"] #top .soon-sub{color:#c5d2e1!important}
 
 /* One frosted-glass look for the home page panels, matching the footer. */
 #top .story .gallery-block,#top .story .gallery-block:has(>.screen-gallery),#top .story.duo-showcase,#top>.plans,#top .plans,#top .privacy-feature{background:rgba(255,255,255,.07)!important;border:1px solid #ffffff2e!important;-webkit-backdrop-filter:blur(20px) saturate(1.4);backdrop-filter:blur(20px) saturate(1.4);box-shadow:inset 0 1px 0 #ffffff1f,0 18px 44px #0b1d4a33}
-html[data-theme="light"] #top .story .gallery-block,html[data-theme="light"] #top .story .gallery-block:has(>.screen-gallery),html[data-theme="light"] #top .story.duo-showcase,html[data-theme="light"] #top>.plans,html[data-theme="light"] #top .plans,html[data-theme="light"] #top .privacy-feature{background:radial-gradient(ellipse at 90% 10%,#4a7da5 0,transparent 58%),#285579!important;border-color:#7299b9!important}
+html[data-theme="light"] #top .story .gallery-block,html[data-theme="light"] #top .story .gallery-block:has(>.screen-gallery),html[data-theme="light"] #top .story.duo-showcase,html[data-theme="light"] #top>.plans,html[data-theme="light"] #top .plans,html[data-theme="light"] #top .privacy-feature{background:radial-gradient(ellipse at 90% 10%,#2e5b82 0,transparent 58%),#285579!important;border-color:#7299b9!important}
 #top .story .gallery-block h3,#top .story.duo-showcase h2,#top .plans h2,#top .privacy-feature h3{color:#fff!important}
 /* Coming soon: Founder crest beside a wallet-style stack of feature cards. */
 #top .soon-stage{display:grid;grid-template-columns:minmax(220px,.8fr) minmax(0,1.4fr);gap:clamp(28px,5vw,72px);align-items:start;text-align:left;margin-top:8px}
@@ -203,7 +203,7 @@ html[data-theme="dark"] #top .wallet-toggle{border-color:#f2c777;color:#f2c777}
 #top .wallet-toggle{display:none}
 @media (max-width:760px){#top .soon-stage{grid-template-columns:1fr;gap:16px}#top .founder-crest{width:100px}#top .soon-badge figcaption span{display:none}#top .wallet-stack{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}}
 /* One look everywhere: every home panel is the same blue panel, same corners, light and dark, phone and computer. */
-#top .story .gallery-block,#top .story .gallery-block:has(>.screen-gallery),#top .story.duo-showcase,#top>.plans,#top .plans,#top .privacy-feature,#top .widget-gallery,html[data-theme] #top .story .gallery-block,html[data-theme] #top .story .gallery-block:has(>.screen-gallery),html[data-theme] #top .story.duo-showcase,html[data-theme] #top .plans,html[data-theme] #top .privacy-feature,html[data-theme] #top .widget-gallery{background:radial-gradient(ellipse at 90% 10%,#4a7da5 0,transparent 58%),#285579!important;border:1px solid #7299b9!important;border-radius:28px!important;-webkit-backdrop-filter:none;backdrop-filter:none}
+#top .story .gallery-block,#top .story .gallery-block:has(>.screen-gallery),#top .story.duo-showcase,#top>.plans,#top .plans,#top .privacy-feature,#top .widget-gallery,html[data-theme] #top .story .gallery-block,html[data-theme] #top .story .gallery-block:has(>.screen-gallery),html[data-theme] #top .story.duo-showcase,html[data-theme] #top .plans,html[data-theme] #top .privacy-feature,html[data-theme] #top .widget-gallery{background:radial-gradient(ellipse at 90% 10%,#2e5b82 0,transparent 58%),#285579!important;border:1px solid #7299b9!important;border-radius:28px!important;-webkit-backdrop-filter:none;backdrop-filter:none}
 #top .story .gallery-block .screen-gallery,#top .widget-gallery .screen-gallery{background:transparent!important;border-radius:22px}
 @media (max-width:760px){#top .story .gallery-block,#top .story .gallery-block:has(>.screen-gallery),#top .story.duo-showcase,#top .plans,#top .privacy-feature,#top .widget-gallery{border-radius:22px!important;padding:24px 20px!important}}
 /* Coming soon tiles share the panel blue instead of eight colors. */
@@ -219,3 +219,10 @@ html[data-theme="dark"] body .cw-footer,html[data-theme="dark"] #top .cw-footer{
 @media (max-width:760px){#top .story .gallery-block .widget-gallery{grid-template-columns:1fr;gap:18px}}
 /* Footer still life sits right on the page, no box behind it. */
 html[data-theme] body .travel-still-life,body .travel-still-life{background:transparent!important;box-shadow:none!important;border-radius:0!important}
+
+/* Glass panels: one blue in light and dark mode, white text on it in both (white 7.9:1, Pro gold 4.9:1 on #285579). */
+html[data-theme] #top .plans p,html[data-theme] #top .plans .plan-note,html[data-theme] #top .plans td,html[data-theme] #top .plans th,html[data-theme] #top .plans th span,html[data-theme] #top .plans h2{color:#fff!important}
+html[data-theme] #top .plans p.plan-note{color:#e3ecff!important}
+html[data-theme] #top .plans .pro-gold,html[data-theme] #top .plans .pro-heading,html[data-theme] #top .plans td:last-child{color:#f2c777!important}
+html[data-theme] #top .plans td:last-child{font-weight:700}
+html[data-theme] #top .plans .compare th,html[data-theme] #top .plans .compare td{border-color:#ffffff38!important}
