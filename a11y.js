@@ -104,7 +104,7 @@
     image.classList.add('travel-bg--light');
     const darkImage = image.cloneNode();
     darkImage.className = 'travel-bg travel-bg--dark';
-    darkImage.src = '/website-assets/cardwing-footer-airpods-dark.jpg';
+    darkImage.src = '/website-assets/cardwing-footer-airpods-clear.webp';
     darkImage.alt = '';
     image.after(darkImage);
     image.dataset.themeReady = 'true';
