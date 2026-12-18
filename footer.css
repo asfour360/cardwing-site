@@ -195,3 +195,17 @@ html[data-theme="dark"] #top .wallet-toggle{border-color:#f2c777;color:#f2c777}
 @keyframes crest-shine{0%,55%{transform:translateX(0)}85%,100%{transform:translateX(320px)}}
 @media (prefers-reduced-motion:reduce){#top .founder-crest,#top .crest-shine{animation:none}#top .w-card{transition:none}#top .wallet-stack:not(.is-fanned) .w-card:hover{transform:none}}
 @media (max-width:760px){#top .soon-stage{grid-template-columns:1fr}#top .soon-badge{position:static}#top .wallet-stack{margin:0 auto}#top .soon-wallet{text-align:center}#top .w-card{text-align:left}}
+/* Coming soon as small tiles: icon and name, 4 per row on computers, 2 on phones. */
+#top .founder-crest{width:min(140px,36vw)}
+#top .soon-badge{gap:10px}
+#top .soon-stage{grid-template-columns:minmax(160px,.55fr) minmax(0,1.6fr);align-items:center}
+#top .wallet-stack{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;max-width:none}
+#top .w-card,#top .w-card:first-child,#top .wallet-stack.is-fanned .w-card:not(:first-child){height:auto;margin:0;padding:12px;border-radius:14px;transform:none;transition:none;box-shadow:0 6px 16px #0b1d4a26}
+#top .wallet-stack:not(.is-fanned) .w-card:hover{transform:none}
+#top .w-top{flex-direction:column;align-items:flex-start;gap:8px;min-height:0}
+#top .w-icon{width:28px;height:28px;border-radius:8px}
+#top .w-icon svg{width:16px;height:16px}
+#top .w-card h3{font-size:.86rem;line-height:1.25}
+#top .w-card p{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#top .wallet-toggle{display:none}
+@media (max-width:760px){#top .soon-stage{grid-template-columns:1fr;gap:16px}#top .founder-crest{width:100px}#top .soon-badge figcaption span{display:none}#top .wallet-stack{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}}
