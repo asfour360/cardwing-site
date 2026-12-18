@@ -202,3 +202,11 @@ html[data-theme="dark"] #top .wallet-toggle{border-color:#f2c777;color:#f2c777}
 #top .w-card p{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 #top .wallet-toggle{display:none}
 @media (max-width:760px){#top .soon-stage{grid-template-columns:1fr;gap:16px}#top .founder-crest{width:100px}#top .soon-badge figcaption span{display:none}#top .wallet-stack{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}}
+/* One look everywhere: every home panel is the same blue panel, same corners, light and dark, phone and computer. */
+#top .story .gallery-block,#top .story .gallery-block:has(>.screen-gallery),#top .story.duo-showcase,#top>.plans,#top .plans,#top .privacy-feature,#top .widget-gallery,html[data-theme] #top .story .gallery-block,html[data-theme] #top .story .gallery-block:has(>.screen-gallery),html[data-theme] #top .story.duo-showcase,html[data-theme] #top .plans,html[data-theme] #top .privacy-feature,html[data-theme] #top .widget-gallery{background:radial-gradient(ellipse at 90% 10%,#4a7da5 0,transparent 58%),#285579!important;border:1px solid #7299b9!important;border-radius:28px!important;-webkit-backdrop-filter:none;backdrop-filter:none}
+#top .story .gallery-block .screen-gallery,#top .widget-gallery .screen-gallery{background:transparent!important;border-radius:22px}
+@media (max-width:760px){#top .story .gallery-block,#top .story .gallery-block:has(>.screen-gallery),#top .story.duo-showcase,#top .plans,#top .privacy-feature,#top .widget-gallery{border-radius:22px!important;padding:24px 20px!important}}
+/* Coming soon tiles share the panel blue instead of eight colors. */
+#top .w-card,html[data-theme] #top .w-card{background:#285579!important;border:1px solid #7299b9!important}
+/* Footer: same colour as the page in dark mode, never lighter. */
+html[data-theme="dark"] body .cw-footer,html[data-theme="dark"] #top .cw-footer{--f-bg:transparent;--f-card:rgba(255,255,255,.06);-webkit-backdrop-filter:none;backdrop-filter:none}
