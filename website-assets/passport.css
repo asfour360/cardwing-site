@@ -74,3 +74,21 @@
 @media(prefers-reduced-motion:reduce){.pp-page,.pp-page.is-turned,.pp-page::after{transition:none}.pp-page.is-turned{transform:none}.pp-page.is-current .pp-stamp{animation:none}.pp-btn{transition:none}}
 .pp-status.visually-hidden{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .pp-num{font-size:6.6cqw;white-space:nowrap}.pp-unit{font-size:4cqw;font-weight:750;color:#6b5a3a}
+/* keep page ink colors over the site's panel text rules */
+#top .passport-block .pp-page :is(p,span,b,small,em,li,h3){color:inherit!important}
+#top #passport .pp-page{color:#1c2738!important}
+#top #passport .pp-page h3,#top #passport .pp-num,#top #passport .pp-holderrow b,#top #passport .pp-routes li,#top #passport .pp-facts b{color:#12233b!important}
+#top #passport .pp-eyebrow,#top #passport .pp-routes em{color:#8a6a1f!important}
+#top #passport .pp-foot{color:#7b6c52!important}
+#top #passport .pp-mrz{color:#5e6b7d!important}
+#top #passport :is(.pp-holderrow span,.pp-grid small,.pp-unit){color:#6b5a3a!important}
+#top #passport :is(.pp-extra,.pp-facts){color:#3b4a5e!important}
+#top #passport .pp-cover,#top #passport .pp-cover :is(.pp-word,.pp-crest){color:#f2c777!important}
+#top #passport .pp-cover :is(h3,.pp-year){color:#f6d899!important}
+#top #passport .pp-cover .pp-holder{color:#d9c08a!important}
+#top #passport .pp-stamp.s1{color:#b2402f!important}#top #passport .pp-stamp.s2,#top #passport .pp-stamp.s6{color:#1f5aa6!important}#top #passport .pp-stamp.s3{color:#2f7d4f!important}#top #passport .pp-stamp.s4{color:#7a3d9b!important}#top #passport .pp-stamp.s5{color:#a3641a!important}
+#top #passport .pp-page p{margin:0;max-width:none;line-height:1.25}
+#top #passport .pp-eyebrow{font-size:3.3cqw}#top #passport .pp-foot{font-size:3.1cqw}#top #passport .pp-mrz{font-size:3cqw;line-height:1.5}#top #passport .pp-extra{font-size:3.7cqw}#top #passport .pp-facts{font-size:3.6cqw}#top #passport .pp-cover .pp-word{font-size:6.4cqw}#top #passport .pp-cover .pp-year{font-size:13cqw;line-height:1}#top #passport .pp-cover .pp-holder{font-size:3.4cqw}#top #passport .pp-facts{display:grid}
+#top #passport .pp-page .pp-eyebrow{margin:0 0 2cqw}#top #passport .pp-page .pp-extra,#top #passport .pp-page .pp-facts{margin:4cqw 0 0}#top #passport .pp-page .pp-holder{margin-top:4cqw}
+#top #passport .pp-page .pp-foot,#top #passport .pp-page .pp-mrz{margin-top:auto}
+#top #passport .pp-page h3{font-size:7.4cqw;line-height:1.05;letter-spacing:-.02em;margin:0;max-width:none}#top #passport .pp-cover h3{font-size:6cqw;letter-spacing:.06em}
