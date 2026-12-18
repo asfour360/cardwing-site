@@ -169,3 +169,29 @@ html[data-theme="light"] #top .plans .plan-action{background:#0066cc!important;c
 html[data-theme="light"] #top .plans .compare th,html[data-theme="light"] #top .plans .compare td{border-color:#b9c7d6!important;color:#182130}
 html[data-theme="light"] #top .plans .compare .pro-heading{color:#7a5000!important}
 html[data-theme="light"] #top .privacy-feature .privacy-symbol{background:#dcecff!important;color:#22649a!important}
+/* Coming soon: Founder crest beside a wallet-style stack of feature cards. */
+#top .soon-stage{display:grid;grid-template-columns:minmax(220px,.8fr) minmax(0,1.4fr);gap:clamp(28px,5vw,72px);align-items:start;text-align:left;margin-top:8px}
+#top .soon-badge{margin:0;position:sticky;top:110px;display:flex;flex-direction:column;align-items:center;gap:18px;text-align:center}
+#top .founder-crest{width:min(230px,60vw);height:auto;filter:drop-shadow(0 22px 30px #0b1d4a55);animation:crest-float 6s ease-in-out infinite}
+#top .crest-shine{animation:crest-shine 5s ease-in-out infinite}
+#top .soon-badge figcaption strong{display:block;font-size:1.25rem;letter-spacing:-.02em}
+#top .soon-badge figcaption span{display:block;max-width:260px;margin-top:4px;color:#43556a}
+html[data-theme="dark"] #top .soon-badge figcaption span{color:#c5d2e1}
+#top .wallet-stack{list-style:none;margin:0;padding:0;max-width:520px}
+#top .w-card{position:relative;height:168px;margin-top:-112px;padding:18px 20px;border-radius:20px;border:1px solid #ffffff2e;background:radial-gradient(ellipse at 90% 0%,#ffffff1a 0,transparent 50%),linear-gradient(150deg,var(--c1),var(--c2));color:#fff;box-shadow:0 -6px 18px #0b1d4a33,0 10px 26px #0b1d4a30;transition:margin-top .6s cubic-bezier(.22,1,.36,1) calc(var(--i)*40ms),transform .35s ease}
+#top .w-card:first-child{margin-top:0}
+#top .wallet-stack.is-fanned .w-card:not(:first-child){margin-top:-44px}
+#top .wallet-stack:not(.is-fanned) .w-card:hover{transform:translateY(-10px)}
+#top .w-top{display:flex;align-items:center;gap:12px;min-height:34px}
+#top .w-icon{display:grid;place-items:center;flex:none;width:34px;height:34px;border-radius:10px;background:#ffffff26;border:1px solid #ffffff40}
+#top .w-icon svg{width:20px;height:20px}
+#top .w-card h3{margin:0;font-size:1.02rem;line-height:1.2;letter-spacing:-.01em;color:#fff!important}
+#top .w-card p{margin:12px 0 0 46px;font-size:.92rem;line-height:1.45;color:#fff!important}
+#top .w-pill{display:none}
+#top .wallet-toggle{margin-top:18px;min-height:44px;padding:10px 20px;border-radius:999px;border:1px solid #0057b8;background:transparent;color:#0057b8;font:inherit;font-weight:700;cursor:pointer}
+html[data-theme="dark"] #top .wallet-toggle{border-color:#f2c777;color:#f2c777}
+#top .wallet-toggle:focus-visible{outline:3px solid #f2a900;outline-offset:3px}
+@keyframes crest-float{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-8px) rotate(2deg)}}
+@keyframes crest-shine{0%,55%{transform:translateX(0)}85%,100%{transform:translateX(320px)}}
+@media (prefers-reduced-motion:reduce){#top .founder-crest,#top .crest-shine{animation:none}#top .w-card{transition:none}#top .wallet-stack:not(.is-fanned) .w-card:hover{transform:none}}
+@media (max-width:760px){#top .soon-stage{grid-template-columns:1fr}#top .soon-badge{position:static}#top .wallet-stack{margin:0 auto}#top .soon-wallet{text-align:center}#top .w-card{text-align:left}}
