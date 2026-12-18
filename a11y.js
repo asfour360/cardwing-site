@@ -110,13 +110,6 @@
     image.dataset.themeReady = 'true';
   });
 
-  // Keep the App Store call-to-action concise and consistent in every header.
-  document.querySelectorAll('a.nav-download, a.download').forEach((link) => {
-    if (!/apps\.apple\.com\//.test(link.href)) return;
-    link.textContent = '📲 App';
-    link.setAttribute('aria-label', french ? 'Ouvrir Cardwing dans l’App Store' : 'Open Cardwing in the App Store');
-  });
-
   document.querySelectorAll('label[for]').forEach((label) => {
     const control = document.getElementById(label.htmlFor);
     if (control && !control.getAttribute('aria-label') && !control.getAttribute('aria-labelledby')) {
