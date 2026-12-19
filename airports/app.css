@@ -122,3 +122,8 @@ html[data-theme="light"] .ap-grab:before{background:#b5c2d0}
 .ap-panel[data-snap="peek"] .ap-note{display:none}
 }
 @media (prefers-reduced-motion:reduce){.ap-panel,.ap-row,.ap-tab,.ap-crow,.ap-cardbtn,.ap-pin{transition:none!important}.ap-pin,.ap-list li.in,.ap-view.enter-r,.ap-view.enter-l,.ap-lounge[open] .ap-lc,.ap-status.swap{animation:none!important}.ap-pin.on:after,.ap-pin.on:before{display:none}}
+.ap-code.ca{background:linear-gradient(150deg,#e0303f,#a3121f);box-shadow:0 4px 14px #e0303f40}
+.ap-pin.ca{--g:224,48,63;background:radial-gradient(circle at 35% 30%,#ffd9dc 0,#ff6b76 42%,#c8102e 100%)}
+.ap-rooms.us{--nc:#71B7F5}.ap-rooms.ca{--nc:#FF6875}
+.ap-unc{color:#ffd28a;font-weight:600}
+html[data-theme="light"] .ap-unc{color:#8a4b00}
