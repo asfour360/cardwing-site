@@ -231,3 +231,4 @@ html[data-theme] #top .plans .compare th,html[data-theme] #top .plans .compare t
 html[data-theme] #top :is(.gallery-block,.duo-showcase,.privacy-feature,.widget-gallery) :is(.kicker,.privacy-eyebrow,.story-intro,.block-sub,.duo-optimized),html[data-theme] #top :is(.gallery-block,.duo-showcase,.privacy-feature,.widget-gallery)>p,html[data-theme] #top :is(.gallery-block,.duo-showcase,.widget-gallery)>.wrap>p{color:#eef5ff!important}
 html[data-theme] #top :is(.gallery-block,.duo-showcase,.privacy-feature,.widget-gallery) p .pro-gold{color:#f6d899!important}
 #top .story.duo-showcase{padding:24px}
+#top .story .gallery-block:has(>.widget-gallery){padding:24px}
