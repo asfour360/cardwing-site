@@ -127,3 +127,4 @@ html[data-theme="light"] .ap-grab:before{background:#b5c2d0}
 .ap-rooms.us{--nc:#71B7F5}.ap-rooms.ca{--nc:#FF6875}
 .ap-unc{color:#ffd28a;font-weight:600}
 html[data-theme="light"] .ap-unc{color:#8a4b00}
+.ap-rlist{margin:4px 0;padding-left:18px}.ap-rlist li{margin:3px 0;line-height:1.4}
