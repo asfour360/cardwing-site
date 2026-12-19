@@ -1,0 +1,60 @@
+# Fetches the free FAA NAS status feed every 10 minutes and publishes it as
+# faa.json on the faa-status branch, which the Airports page reads.
+name: FAA airport status
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/faa-status.yml']
+permissions:
+  contents: write
+concurrency:
+  group: faa-status
+  cancel-in-progress: true
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Fetch FAA status and convert to JSON
+        run: |
+          mkdir out
+          python3 - <<'PY'
+          import json, datetime, urllib.request, xml.etree.ElementTree as ET
+          req = urllib.request.Request('https://nasstatus.faa.gov/api/airport-status-information',
+                                      headers={'User-Agent': 'cardwing-site-status'})
+          root = ET.fromstring(urllib.request.urlopen(req, timeout=30).read())
+          def txt(e, tag):
+              c = e.find(tag)
+              return (c.text or '').strip() if c is not None else ''
+          out = {}
+          for dt in root.iter('Delay_type'):
+              kind = txt(dt, 'Name')
+              for e in dt.iter():
+                  if e.find('ARPT') is None:
+                      continue
+                  r = {'kind': kind}
+                  for c in e:
+                      if c.tag == 'ARPT':
+                          continue
+                      if len(c):
+                          r['dir'] = c.get('Type', '')
+                          for g in c:
+                              r[g.tag.lower()] = (g.text or '').strip()
+                      else:
+                          r[c.tag.lower()] = (c.text or '').strip()
+                  out.setdefault(txt(e, 'ARPT').upper(), []).append(r)
+          data = {'updated': datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),
+                  'faaTime': txt(root, 'Update_Time'), 'airports': out}
+          json.dump(data, open('out/faa.json', 'w'), separators=(',', ':'))
+          print(len(out), 'airports with FAA alerts')
+          PY
+      - name: Publish to the faa-status branch
+        run: |
+          cd out
+          git init -q -b faa-status
+          git add faa.json
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -qm 'FAA status'
+          git push -qf "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" faa-status

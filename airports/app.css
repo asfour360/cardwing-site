@@ -128,3 +128,10 @@ html[data-theme="light"] .ap-grab:before{background:#b5c2d0}
 .ap-unc{color:#ffd28a;font-weight:600}
 html[data-theme="light"] .ap-unc{color:#8a4b00}
 .ap-rlist{margin:4px 0;padding-left:18px}.ap-rlist li{margin:3px 0;line-height:1.4}
+
+/* FAA delays: amber badge on delayed US pins, alert lines in the details card */
+.ap-pin>i{display:none;position:absolute;top:-6px;right:-6px;width:9px;height:9px;border-radius:50%;background:#ff9f0a;border:1.5px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.25)}
+.ap-pin.dl>i{display:block}
+.ap-faal{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:5px;font-size:.86rem;font-weight:600;line-height:1.3;overflow-wrap:anywhere}
+.ap-faal li{position:relative;padding-left:14px}
+.ap-faal li:before{content:"";position:absolute;left:0;top:.38em;width:8px;height:8px;border-radius:50%;background:#ff9f0a}
