@@ -73,12 +73,14 @@ function roomsHtml(a){const rs=PR.get(a.code);if(!rs)return '';return '<section 
 const FT=FR?{none:'Aucun retard',upd:'FAA · à jour à {t}',na:'Statut FAA indisponible',gs:'Arrêt au sol',gsUntil:'Arrêt au sol jusqu’à {t}',dep:'Retards au départ',arr:'Retards à l’arrivée',dl:'Retards',avg:'Retards de {a} en moyenne, jusqu’à {m}',closed:'Fermé',closedUntil:'Fermé jusqu’au {t}',alert:'Alerte FAA',to:'à'}:{none:'No delays',upd:'FAA · updated {t}',na:'FAA status unavailable',gs:'Ground stop',gsUntil:'Ground stop until {t}',dep:'Departure delays',arr:'Arrival delays',dl:'Delays',avg:'Delays average {a}, up to {m}',closed:'Closed',closedUntil:'Closed until {t}',alert:'FAA alert',to:'to'};
 let FAA=null,faaState='wait';
 const dur=s=>String(s||'').replace(/\s*hours?/gi,FR?' h':' hr').replace(/\s*minutes?/gi,' min').replace(/\s+and\s+/gi,' ').trim();
-const why=s=>{s=String(s||'').replace(/^WX\s*[:\/]?\s*/i,'').trim();return s.length>1&&s[1]===s[1].toLowerCase()?s[0].toLowerCase()+s.slice(1):s};
+const RW=FR?{vol:'trafic dense',rwy:'travaux de piste',wx:'météo',eq:'panne d’équipement'}:{vol:'heavy traffic',rwy:'runway work',wx:'weather',eq:'equipment problem'};
+const lc1=s=>s.length>1&&s[1]===s[1].toLowerCase()?s[0].toLowerCase()+s.slice(1):s;
+const why=s=>{const p=String(s||'').split(/\s*[:\/]\s*/).filter(Boolean);if(!p.length)return '';if(p.some(x=>/^VOL$|volume/i.test(x)))return RW.vol;const i=p.findIndex(x=>/^WX$/i.test(x));if(i>=0)return lc1(p[i+1]||RW.wx);if(p.some(x=>/^RWY$|runway/i.test(x)))return RW.rwy;if(p.some(x=>/^EQ$|equipment/i.test(x)))return RW.eq;const r=p.filter(x=>!/^(TM Initiatives|MIT|MINIT|OTHER|STOP)$/i.test(x));return lc1((r[r.length-1]||'').replace(/\bOPS\b/,'operations'))};
 function faaLines(code){const rs=FAA&&FAA.airports[code];if(!rs)return [];const out=new Set();rs.forEach(r=>{const k=String(r.kind||'').toLowerCase(),w=why(r.reason);let t;
 if(k.includes('ground stop'))t=r.end_time?fill(FT.gsUntil,{t:r.end_time}):FT.gs;
 else if(k.includes('ground delay'))t=r.avg?fill(FT.avg,{a:dur(r.avg),m:dur(r.max||r.avg)}):FT.dl;
 else if(k.includes('arrival')||k.includes('departure')){t=(/arr/i.test(r.dir)?FT.arr:/dep/i.test(r.dir)?FT.dep:FT.dl)+(r.min?' '+dur(r.min)+(r.max&&r.max!==r.min?' '+FT.to+' '+dur(r.max):''):'')}
-else if(k.includes('closure')){if(/TRANSIENT|\bGA\b|EXC|PPR/i.test(r.reason||''))return;out.add(r.reopen?fill(FT.closedUntil,{t:String(r.reopen).replace(/\.$/,'')}):FT.closed);return}
+else if(k.includes('closure')){if(!/\bAD AP CLSD(\s+\d{10}-\d{10}(EST)?)?\s*$/i.test(r.reason||''))return;out.add(r.reopen?fill(FT.closedUntil,{t:String(r.reopen).replace(/\.$/,'')}):FT.closed);return}
 else t=r.kind||FT.alert;
 out.add(t+(w?' · '+w:''))});return [...out]}
 const faaOn=a=>isUS(a)&&faaState==='ok'&&faaLines(a.code).length>0;
