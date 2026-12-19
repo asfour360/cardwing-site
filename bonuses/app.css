@@ -49,3 +49,4 @@ a.bn-row:focus-visible{outline:3px solid #f2a900;outline-offset:-3px;border-radi
 .bn-chev{flex:none;opacity:.45}
 .bn-note{margin:14px 4px 0;font-size:.84rem;color:var(--muted)}
 .bn-empty{padding:18px 16px}
+.bn-row .bn-name{color:var(--ink)}
