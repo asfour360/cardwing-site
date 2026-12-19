@@ -74,7 +74,7 @@ html[data-theme="light"] #ap-map{background:#e9eef4}
 .ap-pin.on{z-index:2;transform:scale(1.5);box-shadow:0 0 0 4px rgba(var(--g),.32),0 0 22px 8px rgba(var(--g),.75)}
 .ap-pin.on:after,.ap-pin.on:before{content:"";position:absolute;inset:-2px;border-radius:50%;border:2px solid rgba(var(--g),.85);animation:ap-pulse 2s cubic-bezier(.2,.6,.3,1) infinite}
 .ap-pin.on:before{animation-delay:1s}
-html[data-theme="dark"] .ap-pin{border-color:#e9f3ff;box-shadow:0 0 0 3px rgba(var(--g),.28),0 0 16px 5px rgba(var(--g),.7)}
+html[data-theme="dark"] .ap-pin:not(.on){border-color:#e9f3ff;box-shadow:0 1px 4px rgba(0,0,0,.55)}
 @keyframes ap-pin-in{from{opacity:0;transform:scale(.2)}}
 @keyframes ap-pulse{from{transform:scale(1);opacity:.85}to{transform:scale(3.4);opacity:0}}
 
