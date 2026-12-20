@@ -36,7 +36,7 @@
 .pp-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:3cqw}
 .pp-grid li{background:#ffffffb3;border:1px solid #e3d6b8;border-radius:4.4cqw;padding:3.4cqw 3.6cqw;display:flex;flex-direction:column;gap:.6cqw}
 .pp-grid .pp-ico{font-size:5.4cqw;line-height:1}
-.pp-num{font-family:ui-rounded,"SF Pro Rounded","Nunito",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:7.6cqw;font-weight:800;letter-spacing:-.02em;line-height:1.05;color:#12233b}
+.pp-num{font-family:"Nunito",system-ui,sans-serif;font-size:7.6cqw;font-weight:800;letter-spacing:-.02em;line-height:1.05;color:#12233b}
 .pp-grid small{font-size:3.3cqw;font-weight:700;color:#6b5a3a}
 .pp-extra{margin:4cqw 0 0;font-size:3.7cqw;font-weight:700;color:#3b4a5e}
 /* stamps */
@@ -57,7 +57,7 @@
 /* routes */
 .pp-routes{list-style:none;margin:4cqw 0 0;padding:0;display:grid;gap:2.4cqw}
 .pp-routes li{display:flex;align-items:center;justify-content:space-between;gap:2cqw;padding:2.6cqw 3.4cqw;background:#ffffffb3;border:1px solid #e3d6b8;border-radius:3.6cqw;font-size:4.2cqw;font-weight:800;color:#12233b}
-.pp-routes li span:first-child{font-family:ui-rounded,"SF Pro Rounded","Nunito",-apple-system,sans-serif;letter-spacing:.03em}
+.pp-routes li span:first-child{font-family:"Nunito",system-ui,sans-serif;letter-spacing:.03em}
 .pp-routes em{font-style:normal;font-size:3.6cqw;color:#8a6a1f}
 .pp-facts{margin:4cqw 0 0;display:grid;gap:1.6cqw;font-size:3.6cqw;color:#3b4a5e;font-weight:650}
 .pp-facts b{color:#12233b}

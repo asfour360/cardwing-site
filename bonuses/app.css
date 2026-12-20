@@ -3,7 +3,7 @@
 html[data-theme="dark"]{--bg:#0b1522;--ink:#f2f6fb;--muted:#b8c6d8;--box:#ffffff12;--line:#ffffff1f;--good:#5fd39b;--chip:#ffffff0f;--chipline:#ffffff2e;--chipon:#f2f6fb;--chiponink:#0b1522}
 @media (prefers-color-scheme:dark){html:not([data-theme="light"]){--bg:#0b1522;--ink:#f2f6fb;--muted:#b8c6d8;--box:#ffffff12;--line:#ffffff1f;--good:#5fd39b;--chip:#ffffff0f;--chipline:#ffffff2e;--chipon:#f2f6fb;--chiponink:#0b1522}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Nunito",system-ui,sans-serif;-webkit-text-size-adjust:100%}
 a{color:inherit}
 .wrap{width:min(760px,calc(100% - 32px));margin:auto}
 /* Header: same floating bar as the other pages. */

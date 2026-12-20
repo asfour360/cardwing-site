@@ -2,7 +2,7 @@
 /* Shared Cardwing site footer. Light by default; dark when html[data-theme="dark"]. */
 .cw-footer{--f-bg:#f6f8fb;--f-ink:#182130;--f-link:#46566b;--f-fine:#526174;--f-line:#d5e0ec;--f-card:#fff;--f-heart:#d6284b;
   --m-land:#eef0ea;--m-water:#a8d4f4;--m-park:#c9e6bd;--m-road:#fff;--m-road-edge:#dcdcd4;--m-hwy:#f6cf68;--m-hwy-edge:#e0b145;--m-river:#a8d4f4;--m-label:#4d6276;--m-label-water:#1f4462;--f-focus:#0057b8;--m-dot:#0a84ff;--m-dot-ring:#fff;
-  display:block;margin:0;padding:56px 0 40px;border-top:1px solid var(--f-line);background:var(--f-bg);color:var(--f-ink);font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;text-align:left}
+  display:block;margin:0;padding:56px 0 40px;border-top:1px solid var(--f-line);background:var(--f-bg);color:var(--f-ink);font:15px/1.55 "Nunito",system-ui,sans-serif;text-align:left}
 html[data-theme="dark"] .cw-footer{--f-bg:#080b12;--f-ink:#f7f8fc;--f-link:#b9c5d4;--f-fine:#a3b0c0;--f-line:#ffffff1f;--f-card:#111722;--f-heart:#ff6b81;
   --m-land:#1b222c;--m-water:#0f2b46;--m-park:#1d3829;--m-road:#323c49;--m-road-edge:#252d38;--m-hwy:#8a6a26;--m-hwy-edge:#6b5220;--m-river:#123553;--m-label:#9fb1c4;--m-label-water:#9fb1c4;--f-focus:#f2c777;--m-dot:#3d9bff;--m-dot-ring:#0b1018}
 .cw-footer *,.cw-footer *::before,.cw-footer *::after{box-sizing:border-box}
@@ -30,7 +30,7 @@ html[data-theme="dark"] .cw-footer{--f-bg:#080b12;--f-ink:#f7f8fc;--f-link:#b9c5
 .cw-f-map .m-road{fill:none;stroke:var(--m-road);stroke-width:3;stroke-linecap:round}
 .cw-f-map .m-hwy-edge{fill:none;stroke:var(--m-hwy-edge);stroke-width:7;stroke-linecap:round}
 .cw-f-map .m-hwy{fill:none;stroke:var(--m-hwy);stroke-width:5;stroke-linecap:round}
-.cw-f-map .m-label{fill:var(--m-label);font:600 11px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:.14em}
+.cw-f-map .m-label{fill:var(--m-label);font:600 11px "Nunito",system-ui,sans-serif;letter-spacing:.14em}
 .cw-f-map .m-label-water{fill:var(--m-label-water);font-style:italic;font-weight:500;letter-spacing:.06em}
 .cw-f-map .m-dot{fill:var(--m-dot);stroke:var(--m-dot-ring);stroke-width:3}
 .cw-f-map .m-pulse{fill:var(--m-dot);opacity:.35;transform-box:fill-box;transform-origin:center;animation:cw-pulse 2.4s ease-out infinite}
