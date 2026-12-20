@@ -211,7 +211,7 @@ html[data-theme="dark"] #top .wallet-toggle{border-color:#f2c777;color:#f2c777}
 /* Footer: same colour as the page in dark mode, never lighter. */
 html[data-theme="dark"] body .cw-footer,html[data-theme="dark"] #top .cw-footer{--f-bg:transparent;--f-card:rgba(255,255,255,.06);-webkit-backdrop-filter:none;backdrop-filter:none}
 /* Subtitles under every screenshot heading: one size, one colour. */
-#top .story .gallery-block>.block-sub{margin:10px 0 0;max-width:34ch;font-size:1.06rem!important;line-height:1.45!important;font-weight:500;color:#d5e3ef!important;align-self:start}
+#top .story .gallery-block>.block-sub{margin:10px auto 0;max-width:34ch;font-size:1.06rem!important;line-height:1.45!important;font-weight:500;color:#d5e3ef!important;align-self:center}
 #top .story .gallery-block h2,#top .story .gallery-block h3{overflow-wrap:break-word}
 /* Home Screen widgets: one panel only, nothing touching its edges. */
 #top .story .gallery-block .widget-gallery,html[data-theme] #top .story .gallery-block .widget-gallery{background:transparent!important;border:0!important;border-radius:0!important;padding:0!important;margin-top:24px;box-shadow:none}
