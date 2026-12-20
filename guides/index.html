@@ -15,7 +15,7 @@ html[data-theme="dark"] .gd{--gcard:#162235;--gline:#2a3a52;--gink:#f2f5fb;--gmu
 .gd ol>li{display:grid;grid-template-columns:48px minmax(0,1fr);gap:16px;margin-bottom:14px;position:relative}
 .gd .n{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:20px;color:#fff}
 .gd .c{background:var(--gcard);border:1px solid var(--gline);border-radius:20px;padding:18px 20px}
-.gd .c img{float:right;width:38%;max-width:170px;margin:0 0 8px 14px;border-radius:8px;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+.gd .c img{float:right;width:min(38%,170px);height:auto!important;aspect-ratio:1.586/1;object-fit:cover;margin:2px 0 8px 14px;border-radius:7px;box-shadow:0 4px 14px rgba(0,0,0,.18)}
 .gd .c:after{content:"";display:block;clear:both}
 .gd .c h3{margin:0;font-size:20px;font-weight:700;letter-spacing:-.01em;color:var(--gink)}
 .gd .c .bank{font-size:13px;font-weight:600;margin-bottom:2px}
