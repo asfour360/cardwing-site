@@ -213,7 +213,7 @@ html[data-theme="dark"] body .cw-footer,html[data-theme="dark"] #top .cw-footer{
 /* Subtitles under every screenshot heading: one size, one colour. */
 #top .story .gallery-block>.block-sub{margin:10px auto 0;max-width:34ch;font-size:1.06rem!important;line-height:1.45!important;font-weight:500;color:#d5e3ef!important;align-self:center}
 #top .story .gallery-block h2,#top .story .gallery-block h3{overflow-wrap:break-word}
-#top .story .gallery-block>h3{margin-left:auto;margin-right:auto}
+#top .story .gallery-block>h3,#top .story .gallery-block>.block-sub{margin-left:auto;margin-right:auto;text-align:center}
 /* Home Screen widgets: one panel only, nothing touching its edges. */
 #top .story .gallery-block .widget-gallery,html[data-theme] #top .story .gallery-block .widget-gallery{background:transparent!important;border:0!important;border-radius:0!important;padding:0!important;margin-top:24px;box-shadow:none}
 #top .story .gallery-block .widget-gallery img{max-width:100%;height:auto;border-radius:18px}
