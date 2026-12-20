@@ -107,6 +107,19 @@
     html[data-theme="light"] #top:not(#cw-x) .w-card :is(h3,p){color:#182130!important}
     html[data-theme="light"] #top:not(#cw-x) .w-icon{background:#e3eefb!important;border-color:#cfe0f5!important;color:#0057b8!important}
     html[data-theme="light"] body .ap-tab[aria-selected="true"]{background:#0057b8!important;border-color:#0057b8!important;color:#fff!important}
+    /* Clean dark look (dark mode): dark navy page, dark cards, light text, blue buttons. Remove this block to go back. */
+    html[data-theme="dark"] body:not(#cw-x){background:#0d1626!important}
+    html[data-theme="dark"] #top:not(#cw-x)>.hero{background:transparent!important}
+    html[data-theme="dark"] #top:not(#cw-x) .story .gallery-block,html[data-theme="dark"] #top:not(#cw-x) .story .gallery-block:has(>.screen-gallery),html[data-theme="dark"] #top:not(#cw-x) .story.duo-showcase,html[data-theme="dark"] #top:not(#cw-x) .plans,html[data-theme="dark"] #top:not(#cw-x) .privacy-feature,html[data-theme="dark"] #top:not(#cw-x) .widget-gallery,html[data-theme="dark"] .pricing-page:not(#cw-x) .plans{background:#162235!important;border:1px solid #2a3a52!important;box-shadow:none!important;color:#f2f5fb!important}
+    html[data-theme="dark"] #top:not(#cw-x) .story .gallery-block :is(h2,h3),html[data-theme="dark"] #top:not(#cw-x) .story.duo-showcase h2,html[data-theme="dark"] #top:not(#cw-x) .plans h2,html[data-theme="dark"] #top:not(#cw-x) .privacy-feature h3,html[data-theme="dark"] #top:not(#cw-x) .plans :is(p,td,th,th span){color:#f2f5fb!important}
+    html[data-theme="dark"] #top:not(#cw-x) :is(.gallery-block,.duo-showcase,.privacy-feature,.widget-gallery) :is(.story-intro,.block-sub),html[data-theme="dark"] #top:not(#cw-x) :is(.gallery-block,.duo-showcase,.privacy-feature,.widget-gallery)>p,html[data-theme="dark"] #top:not(#cw-x) :is(.gallery-block,.duo-showcase,.widget-gallery)>.wrap>p,html[data-theme="dark"] #top:not(#cw-x) .story .gallery-block>.block-sub,html[data-theme="dark"] #top:not(#cw-x) .privacy-feature :is(p:last-child,.privacy-points){color:#b6c3d4!important}
+    html[data-theme="dark"] #top:not(#cw-x) :is(.gallery-block,.duo-showcase,.privacy-feature) :is(.kicker,.privacy-eyebrow){color:#6fb1ff!important}
+    html[data-theme="dark"] #top:not(#cw-x) .plans .compare :is(th,td),html[data-theme="dark"] .pricing-page:not(#cw-x) .compare :is(th,td){border-color:#2a3a52!important}
+    html[data-theme="dark"] #top:not(#cw-x) .privacy-feature .privacy-symbol{background:#1f3150!important;color:#9cc8ff!important}
+    html[data-theme="dark"] #top:not(#cw-x) .duo-optimized{background:#0066cc!important;border-color:#0066cc!important;color:#fff!important}
+    html[data-theme="dark"] #top:not(#cw-x) .duo-jump a{color:#cfe2ff!important;border-color:#2a3a52!important;background:#162235!important}
+    html[data-theme="dark"] #top:not(#cw-x) .w-card{background:#162235!important;border:1px solid #2a3a52!important}
+    html[data-theme="dark"] #top:not(#cw-x) .w-icon{background:#1f3150!important;border-color:#2a3a52!important}
   `;
   document.head.append(style);
 
