@@ -91,6 +91,21 @@
     /* Site font: Nunito everywhere. Form controls inherit it. */
     button,input,select,textarea{font-family:inherit}
     :is(h1,h2,h3,.kicker,.eyebrow,.soon-kicker,.cap-title,.ticket-tag,.ticket-amount,.ticket-savings,.ticket-switch label,.currency-switch label,.flipboard-controls label,.flipboard-controls button,.showcase-controls button,.duo-jump,.language-switch a,.links a,header nav a,.nav-name,.nav-download,.download,.plan-action,.help-contact-button,.w-pill,.fd-label b,.ap-tabs button,.ap-cardbtn,.ap-code,.legal-brand,.cw-footer h2,.nav-sheet a){font-family:"Nunito",system-ui,sans-serif!important}
+    /* Apple-style light look (light mode): light blue page, white boxes, dark navy text, blue buttons. Remove this block to go back. */
+    html[data-theme="light"] body{background:#eef4fb!important}
+    html[data-theme="light"] body #top .story .gallery-block,html[data-theme="light"] body #top .story .gallery-block:has(>.screen-gallery),html[data-theme="light"] body #top .story.duo-showcase,html[data-theme="light"] body #top .plans,html[data-theme="light"] body #top .privacy-feature,html[data-theme="light"] body #top .widget-gallery,html[data-theme="light"] body .pricing-page .plans{background:#fff!important;border:1px solid #d6e2ee!important;box-shadow:0 12px 32px #0b1d4a14!important;color:#182130!important}
+    html[data-theme="light"] body #top .story .gallery-block :is(h2,h3),html[data-theme="light"] body #top .story.duo-showcase h2,html[data-theme="light"] body #top .plans h2,html[data-theme="light"] body #top .privacy-feature h3,html[data-theme="light"] body #top .plans :is(p,td,th,th span),html[data-theme="light"] body .pricing-page .plans :is(h2,p,td,th,th span),html[data-theme="light"] body .pricing-page .compare tr:has(th[scope=rowgroup]) th{color:#182130!important}
+    html[data-theme="light"] body #top :is(.gallery-block,.duo-showcase,.privacy-feature,.widget-gallery) :is(.kicker,.privacy-eyebrow,.story-intro,.block-sub),html[data-theme="light"] body #top :is(.gallery-block,.duo-showcase,.privacy-feature,.widget-gallery)>p,html[data-theme="light"] body #top :is(.gallery-block,.duo-showcase,.widget-gallery)>.wrap>p,html[data-theme="light"] body #top .story .gallery-block>.block-sub,html[data-theme="light"] body #top .privacy-feature :is(p:last-child,.privacy-points),html[data-theme="light"] body #top .plans p.plan-note,html[data-theme="light"] body .pricing-page .plans p{color:#43556a!important}
+    html[data-theme="light"] body #top :is(.gallery-block,.duo-showcase,.privacy-feature) :is(.kicker,.privacy-eyebrow){color:#0057b8!important}
+    html[data-theme="light"] body #top :is(.plans .pro-gold,.plans .pro-heading,.plans td:last-child,:is(.gallery-block,.duo-showcase,.privacy-feature,.widget-gallery) p .pro-gold),html[data-theme="light"] body .pricing-page :is(.plans .pro-gold,.compare .pro-heading,.compare td:last-child){color:#8a5a00!important}
+    html[data-theme="light"] body #top .plans .compare :is(th,td),html[data-theme="light"] body .pricing-page .compare :is(th,td){border-color:#d6e2ee!important}
+    html[data-theme="light"] body #top .privacy-feature .privacy-symbol{background:#e3eefb!important;color:#0057b8!important}
+    html[data-theme="light"] body #top .duo-optimized{background:#0057b8!important;border-color:#0057b8!important;color:#fff!important}
+    html[data-theme="light"] body #top .duo-jump a{color:#0057b8!important;border-color:#b7cfe4!important;background:#eef6ff!important}
+    html[data-theme="light"] body #top .w-card{background:#fff!important;border:1px solid #d6e2ee!important;color:#182130!important}
+    html[data-theme="light"] body #top .w-card :is(h3,p){color:#182130!important}
+    html[data-theme="light"] body #top .w-icon{background:#e3eefb!important;border-color:#cfe0f5!important;color:#0057b8!important}
+    html[data-theme="light"] body .ap-tab[aria-selected="true"]{background:#0057b8!important;border-color:#0057b8!important;color:#fff!important}
   `;
   document.head.append(style);
 
