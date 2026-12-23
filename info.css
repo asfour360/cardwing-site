@@ -1,0 +1,11 @@
+main.cw-info{padding:clamp(6.5rem,12vw,9rem) 0 4rem;overflow-wrap:anywhere;color:var(--ink);line-height:1.6}
+.cw-info .eyebrow{font-size:.9rem;letter-spacing:.08em;font-weight:800;text-transform:uppercase}
+.cw-info h1{font-size:clamp(2rem,6vw,3.3rem);line-height:1.1;letter-spacing:-.035em;margin:.45em 0}
+.cw-info .lead{font-size:1.2rem;margin:0 0 2rem}
+.cw-info section{background:var(--box);padding:clamp(1.15rem,4vw,1.8rem);border-radius:1.25rem;border:1px solid var(--line);margin:1rem 0}
+.cw-info h2{font-size:1.28rem;line-height:1.3;margin:0 0 .5rem}
+.cw-info p{margin:0}
+.cw-info nav{display:flex;flex-wrap:wrap;gap:.25rem 1.3rem;margin:2rem 0 1rem}
+.cw-info a{display:inline-flex;align-items:center;min-height:44px;font-weight:700;text-underline-offset:.2em}
+.cw-info .store a{padding:.8rem 1.25rem;border-radius:1.5rem;background:var(--chipon);color:var(--chiponink)!important}
+.cw-info a:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
