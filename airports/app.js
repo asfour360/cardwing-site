@@ -31,7 +31,7 @@ grab.addEventListener('click',()=>setSheet(snap==='full'?'half':snap==='half'?'f
 addEventListener('resize',()=>{setSheet(snap,true)});
 
 /* ---------- Data and map ---------- */
-try{const r=await Promise.all(Array.from({length:10},(_,i)=>fetch('/airports/part-'+(i+1)+'.json?v=2')));if(r.some(x=>!x.ok))throw 0;all=(await Promise.all(r.map(x=>x.json()))).flatMap(x=>x.airports);
+try{const r=await Promise.all(Array.from({length:10},(_,i)=>fetch('/airports/part-'+(i+1)+'.json?v=3')));if(r.some(x=>!x.ok))throw 0;all=(await Promise.all(r.map(x=>x.json()))).flatMap(x=>x.airports);
 mapkit.init({authorizationCallback:d=>d(window.AP.token),language:T.loc});
 map=new mapkit.Map('ap-map',{colorScheme:dark()?mapkit.Map.ColorSchemes.Dark:mapkit.Map.ColorSchemes.Light,mapType:mapkit.Map.MapTypes.Standard,showsMapTypeControl:false,showsZoomControl:!mobile(),showsScale:mapkit.FeatureVisibility.Hidden,showsCompass:mapkit.FeatureVisibility.Hidden,isRotationEnabled:false,showsPointsOfInterest:false,region:world()})}catch(e){status.textContent=T.fail;return}
 /* Apple's map can't zoom out far enough to fit the globe on a small screen, so it opens over the Atlantic there: the Americas and Europe side by side. */
