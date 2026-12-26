@@ -192,7 +192,7 @@ const hotelOnly = () => mapkit.PointOfInterestFilter.including([mapkit.PointOfIn
 const far = (a, b) => Math.hypot((a.lat - b.lat) * 111000, (a.lon - b.lon) * 111000 * Math.cos(a.lat * Math.PI / 180));
 function place(p) {
   if (!p || !p.coordinate || (p.pointOfInterestCategory && p.pointOfInterestCategory !== mapkit.PointOfInterestCategory.Hotel)) return null;
-  const chain = chainOf(p.name, p.urls); if (!chain) return null; const address = p.formattedAddress || '', lat = p.coordinate.latitude, lon = p.coordinate.longitude;
+  const chain = chainOf(p.name, p.urls); if (!chain || (!chainOf(p.name) && !key(p.name).includes(' '))) return null; const address = p.formattedAddress || '', lat = p.coordinate.latitude, lon = p.coordinate.longitude;
   return { id: p.id || p.name + lat + lon, name: p.name, address, street: p.fullThoroughfare || address.split(',')[0], chain, sure: !!chainOf(p.name), lat, lon };
 }
 async function search() {
@@ -224,7 +224,7 @@ async function find(text, first) {
   try { d = await ask(text, first ? {} : { region: map.region }); p = d.places && d.places[0] } catch (e) { if (me !== run) return; if (first) { search(); return } state = 'fail'; render(); return }
   if (me !== run) return; if (!p) { if (first) { search(); return } state = 'nowhere'; render(); return }
   store.set('cw-ht-city', text); const h = place(p);
-  go(p.coordinate.latitude, p.coordinate.longitude, h ? .03 : .05); await search(); if (h && !(card && !card.on[h.chain])) select(hotels.find(x => x.id === h.id) || h);
+  go(p.coordinate.latitude, p.coordinate.longitude, h ? .03 : mobile() ? .035 : .05); await search(); if (h && !(card && !card.on[h.chain])) select(hotels.find(x => x.id === h.id) || h);
 }
 input.addEventListener('keydown', e => { if (e.key !== 'Enter' || !map) return; e.preventDefault(); const q = input.value.trim(); if (!q) return; input.blur(); if (mobile()) setSheet('half'); find(q) });
 
@@ -235,7 +235,7 @@ try {
   const day = new Date().toISOString().slice(0, 10); cards = data.cards.filter(c => !c.from || c.from <= day); card = cards.find(c => c.id === store.get('cw-ht-card')) || null; paintCardBtn();
   mapkit.addEventListener('error', () => { if (!hotels.length) { run++; state = 'fail'; if (!vBrowse.hidden) render() } });
   mapkit.init({ authorizationCallback: d => d(token), language: T.loc });
-  map = new mapkit.Map('ap-map', { colorScheme: dark() ? mapkit.Map.ColorSchemes.Dark : mapkit.Map.ColorSchemes.Light, mapType: mapkit.Map.MapTypes.Standard, showsMapTypeControl: false, showsZoomControl: !mobile(), showsScale: mapkit.FeatureVisibility.Hidden, showsCompass: mapkit.FeatureVisibility.Hidden, isRotationEnabled: false, showsPointsOfInterest: false, padding: pad(), region: new mapkit.CoordinateRegion(new mapkit.Coordinate(start.lat, start.lon), new mapkit.CoordinateSpan(.05, .05)) });
+  map = new mapkit.Map('ap-map', { colorScheme: dark() ? mapkit.Map.ColorSchemes.Dark : mapkit.Map.ColorSchemes.Light, mapType: mapkit.Map.MapTypes.Standard, showsMapTypeControl: false, showsZoomControl: !mobile(), showsScale: mapkit.FeatureVisibility.Hidden, showsCompass: mapkit.FeatureVisibility.Hidden, isRotationEnabled: false, showsPointsOfInterest: false, padding: pad(), region: new mapkit.CoordinateRegion(new mapkit.Coordinate(start.lat, start.lon), new mapkit.CoordinateSpan(mobile() ? .035 : .05, mobile() ? .035 : .05)) });
 } catch (e) { state = 'fail'; map = null; render(); return }
 new MutationObserver(() => { map.colorScheme = dark() ? mapkit.Map.ColorSchemes.Dark : mapkit.Map.ColorSchemes.Light }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 map.addEventListener('region-change-end', settled); spanNow = map.region.span.longitudeDelta;
