@@ -21,6 +21,8 @@ a{color:inherit}
 .nav-download{flex:none;display:inline-flex;align-items:center;background:#f7f9fc;color:#101c2b!important;text-decoration:none;border-radius:999px;padding:8px 12px;font-size:12px;font-weight:750}
 @media (min-width:700px){.top{top:14px;width:calc(100% - 32px);border-radius:999px;padding:10px 16px;gap:18px}.top .brand-logo{width:34px;height:34px}.nav-download{padding:9px 16px;font-size:13px}}
 @media (max-width:560px){.top .nav-name{display:none}}
+/* Menu in the middle on a computer, same as Home. */
+@media (min-width:901px){.top .nav-brand{padding-right:16px}.top .nav-name{margin-left:18px}.top .links{justify-content:center}}
 /* Page */
 main{padding:92px 0 40px}
 .bn-head h1{font-size:clamp(2rem,7vw,2.8rem);line-height:1.08;letter-spacing:-.035em;margin:12px 0 8px}
