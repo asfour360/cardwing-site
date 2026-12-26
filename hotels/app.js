@@ -50,7 +50,7 @@ addEventListener('resize', () => setSheet(snap, true));
 /* ---------- Which chain a hotel belongs to ---------- */
 const key = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/['’]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
 const PLAIN = new Set(['inn', 'motel', 'lodge', 'street', 'st', 'road', 'rd', 'avenue', 'ave', 'house']);
-const SKIP = /\b(vacation club|hilton club|grand vacations|club vacations|residence club)\b/;
+const SKIP = /\b(vacation club|hilton club|grand vacations|club vacations|residence club|club wyndham|worldmark)\b/;
 const HOSTS = [['hilton.com', 'hilton'], ['marriott.com', 'marriott'], ['ritzcarlton.com', 'marriott'], ['stregis.com', 'marriott'], ['editionhotels.com', 'marriott'], ['hyatt.com', 'hyatt'], ['ihg.com', 'ihg'], ['wyndhamhotels.com', 'wyndham'], ['choicehotels.com', 'choice'], ['omnihotels.com', 'omni']];
 const EXTRA = { hyatt: ['Thompson', 'Secrets', 'Dreams', 'Breathless'], ihg: ['EVEN Hotel', 'Avid Hotel'], marriott: ['AC Hotel', 'Luxury Collection'] };
 function has(k, text) {
@@ -184,6 +184,10 @@ const ask = (text, o) => new Promise((ok, no) => {
   const t = setTimeout(() => no(new Error('timeout')), 12000);
   try { new mapkit.Search({ language: T.loc, ...o }).search(text, (err, d) => { clearTimeout(t); err ? no(err) : ok(d) }) } catch (e) { clearTimeout(t); no(e) }
 });
+/* One Apple search returns about 20 places and favors hotels with the chain's name, so big chains get a few. */
+const ASK = { hilton: ['Hilton hotel', 'DoubleTree', 'Hampton Inn', 'Embassy Suites', 'Conrad hotel'], marriott: ['Marriott hotel', 'Courtyard by Marriott', 'Sheraton', 'Westin', 'Residence Inn', 'The Ritz-Carlton', 'St. Regis'], hyatt: ['Hyatt hotel'], ihg: ['IHG hotel', 'Holiday Inn'], wyndham: ['Wyndham hotel', 'Days Inn', 'La Quinta', 'Ramada'], choice: ['Comfort Inn', 'Quality Inn', 'Cambria hotel'], omni: ['Omni hotel'] };
+const FEW = { hilton: 2, marriott: 3, hyatt: 1, ihg: 1, wyndham: 1, choice: 1, omni: 1 };   // with no card picked, every chain is asked, so fewer each
+const nearby = region => new Promise((ok, no) => { const t = setTimeout(() => no(new Error('timeout')), 12000); try { new mapkit.PointsOfInterestSearch({ language: T.loc, region, pointOfInterestFilter: hotelOnly() }).search((err, d) => { clearTimeout(t); err ? no(err) : ok(d) }) } catch (e) { clearTimeout(t); no(e) } });
 const hotelOnly = () => mapkit.PointOfInterestFilter.including([mapkit.PointOfInterestCategory.Hotel]);
 const far = (a, b) => Math.hypot((a.lat - b.lat) * 111000, (a.lon - b.lon) * 111000 * Math.cos(a.lat * Math.PI / 180));
 function place(p) {
@@ -197,7 +201,7 @@ async function search() {
   const want = card ? ORDER.filter(c => card.on[c]) : ORDER;
   hotels = hotels.filter(h => want.includes(h.chain) && inside(h, v)); if (state !== 'ok' || !hotels.length) { state = 'loading'; hotels = [] } render(); if (state === 'ok') say(T.loading);
   const region = new mapkit.CoordinateRegion(new mapkit.Coordinate((v.n + v.s) / 2, (v.w + v.e) / 2), new mapkit.CoordinateSpan(v.n - v.s, wide(v)));
-  const got = await Promise.allSettled(want.map(c => ask(CHAIN[c] + ' hotel', { region, pointOfInterestFilter: hotelOnly() })));
+  const got = await Promise.allSettled([nearby(region), ...want.flatMap(c => card ? ASK[c] : ASK[c].slice(0, FEW[c])).map(q => ask(q, { region, pointOfInterestFilter: hotelOnly() }))]);
   if (me !== run) return;
   if (got.every(g => g.status === 'rejected')) { hotels = []; state = 'fail'; render(); return }
   const found = []; got.forEach(g => { if (g.status === 'fulfilled') (g.value.places || []).forEach(p => { const h = place(p); if (h && want.includes(h.chain) && inside(h, v) && !found.some(x => x.id === h.id || x.chain === h.chain && (x.name === h.name || key(x.name) === key(h.name)) && far(x, h) < 400 || far(x, h) < 40 && x.chain === h.chain && x.street === h.street && (key(x.name).includes(key(h.name)) || key(h.name).includes(key(x.name))))) found.push(h) }) });
