@@ -31,10 +31,11 @@ grab.addEventListener('click',()=>setSheet(snap==='full'?'half':snap==='half'?'f
 addEventListener('resize',()=>{setSheet(snap,true)});
 
 /* ---------- Data and map ---------- */
-try{const r=await Promise.all(Array.from({length:10},(_,i)=>fetch('/airports/part-'+(i+1)+'.json')));if(r.some(x=>!x.ok))throw 0;all=(await Promise.all(r.map(x=>x.json()))).flatMap(x=>x.airports);
+try{const r=await Promise.all(Array.from({length:10},(_,i)=>fetch('/airports/part-'+(i+1)+'.json?v=2')));if(r.some(x=>!x.ok))throw 0;all=(await Promise.all(r.map(x=>x.json()))).flatMap(x=>x.airports);
 mapkit.init({authorizationCallback:d=>d(window.AP.token),language:T.loc});
 map=new mapkit.Map('ap-map',{colorScheme:dark()?mapkit.Map.ColorSchemes.Dark:mapkit.Map.ColorSchemes.Light,mapType:mapkit.Map.MapTypes.Standard,showsMapTypeControl:false,showsZoomControl:!mobile(),showsScale:mapkit.FeatureVisibility.Hidden,showsCompass:mapkit.FeatureVisibility.Hidden,isRotationEnabled:false,showsPointsOfInterest:false,region:world()})}catch(e){status.textContent=T.fail;return}
-function world(){return new mapkit.CoordinateRegion(new mapkit.Coordinate(22,12),new mapkit.CoordinateSpan(120,330))}
+/* Apple's map can't zoom out far enough to fit the globe on a small screen, so it opens over the Atlantic there: the Americas and Europe side by side. */
+function world(){return new mapkit.CoordinateRegion(mobile()?new mapkit.Coordinate(28,-22):new mapkit.Coordinate(22,10),new mapkit.CoordinateSpan(120,330))}
 function dark(){const t=document.documentElement.dataset.theme;return t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches}
 new MutationObserver(()=>{if(map)map.colorScheme=dark()?mapkit.Map.ColorSchemes.Dark:mapkit.Map.ColorSchemes.Light}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 try{const pr=await fetch('/airports/prayer-rooms.json').then(r=>r.ok?r.json():null);if(pr){Object.entries(pr.rooms).forEach(([c,r])=>PR.set(c,r));PRX=pr.extra.filter(a=>!all.some(x=>x.code===a.code)).map(a=>Object.assign(a,{k:'NA'}))}}catch(e){}
@@ -97,7 +98,7 @@ async function loadFaa(){try{const r=await fetch('https://raw.githubusercontent.
 function countTabs(){const sc=inScope();['ALL',...keys].forEach(k=>{const n=sc.filter(a=>k==='ALL'||a.k===k).length,b=document.getElementById('tab-'+k);b.querySelector('span').textContent=n;b.classList.toggle('empty',n===0)});const pb=document.getElementById('tab-PR');if(pb)pb.querySelector('span').textContent=prItems().length}
 const tabKeys=['ALL','NA','PR',...keys.slice(1)];tabsEl.addEventListener('keydown',e=>{const i=tabKeys.indexOf(cur);let j=e.key==='ArrowRight'?i+1:e.key==='ArrowLeft'?i-1:e.key==='Home'?0:e.key==='End'?tabKeys.length-1:-9;if(j===-9)return;e.preventDefault();j=(j+tabKeys.length)%tabKeys.length;pick(tabKeys[j],true);document.getElementById('tab-'+tabKeys[j]).focus()});
 
-function fitShown(){if(cur==='ALL'&&!card&&!input.value.trim()){map.padding=pad();map.setRegionAnimated(world(),!reduce);return}map.showItems([...markers.values()],{animate:!reduce,padding:pad(),minimumSpan:new mapkit.CoordinateSpan(6,6)})}
+function fitShown(){if(cur==='ALL'&&!input.value.trim()&&new Set(shown.map(a=>a.k)).size>4){map.padding=pad();map.setRegionAnimated(world(),!reduce);return}map.showItems([...markers.values()],{animate:!reduce,padding:pad(),minimumSpan:new mapkit.CoordinateSpan(6,6)})}
 function render(items,fit){shown=items;list.innerHTML='';map.removeAnnotations(map.annotations);markers.clear();sel=null;
 if(!items.length){const li=document.createElement('li');li.className='ap-empty';li.textContent=card&&!card.P.size?fill(T.cardNone,{p:card.miss.join(', ')}):card&&!input.value.trim()?T.noneHere:T.none;list.append(li);return}
 const frag=document.createDocumentFragment();items.forEach((a,i)=>{const n=visible(a).length;const li=document.createElement('li');if(i<16&&!reduce){li.className='in';li.style.setProperty('--i',i)}li.innerHTML='<button type="button" class="ap-row" aria-pressed="false" data-code="'+esc(a.code)+'"><span class="ap-code'+(cur==='PR'&&!isUS(a)?' ca':'')+'">'+esc(a.code)+'</span><span class="ap-names"><span class="ap-city">'+esc(a.city)+'</span><span class="ap-name">'+esc(a.name)+'</span></span><span class="ap-meta"><span class="ap-wx"></span><span class="ap-count">'+(cur==='PR'?esc(roomsLabel(PR.get(a.code).length)):lc(n))+'</span></span></button>';li.firstChild.addEventListener('click',()=>select(a));frag.append(li);markers.set(a.code,pin(a,i));});list.append(frag);map.addAnnotations([...markers.values()]);
