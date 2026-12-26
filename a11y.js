@@ -86,6 +86,7 @@
       html[data-theme="dark"] .nav-sheet a:hover,html[data-theme="dark"] .nav-sheet a[aria-current]{background:#1c2a3e}
       html[data-theme="dark"] .nav-sheet .nav-sheet-lang{border-color:#2c3c52}
     }
+    @media (min-width:561px) and (max-width:860px){header.top .nav-name,body.ap-page header .logo span{display:none!important}}
     @media (max-width:350px){header.top{gap:6px!important}header.top .nav-brand{padding-right:2px!important}}
     @media (max-width:560px) and (prefers-reduced-motion:reduce){.nav-sheet,.menu-open .nav-sheet,.nav-menu i,.nav-menu i:before,.nav-menu i:after{transition:none!important}}
     @font-face{font-family:"Nunito";font-style:normal;font-weight:400 900;font-display:swap;src:url(/website-assets/fonts/nunito-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
