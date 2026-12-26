@@ -20,3 +20,4 @@ html[data-theme="light"] .ap-tab[aria-pressed="true"]{background:#0b1626;border-
 @media (max-width:760px){.ap-top{padding-bottom:6px}.ht-no{padding:0 18px}}
 #ap-details .ap-crow b{white-space:normal}
 @media (min-width:761px){.ap-panel{width:clamp(350px,27vw,420px)}}
+.ap-row .ap-city{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;white-space:normal;line-height:1.25}
