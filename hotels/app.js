@@ -50,7 +50,7 @@ addEventListener('resize', () => setSheet(snap, true));
 /* ---------- Which chain a hotel belongs to ---------- */
 const key = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/['’]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
 const PLAIN = new Set(['inn', 'motel', 'lodge', 'street', 'st', 'road', 'rd', 'avenue', 'ave', 'house']);
-const SKIP = /\b(vacation club|hilton club|grand vacations|club vacations|residence club|club wyndham|worldmark)\b/;
+const SKIP = /\b(vacation club|hilton club|grand vacations|club vacations|residence club|club wyndham|worldmark)\b|^\w+ hotels (and )?resorts$/;
 const HOSTS = [['hilton.com', 'hilton'], ['marriott.com', 'marriott'], ['ritzcarlton.com', 'marriott'], ['stregis.com', 'marriott'], ['editionhotels.com', 'marriott'], ['hyatt.com', 'hyatt'], ['ihg.com', 'ihg'], ['wyndhamhotels.com', 'wyndham'], ['choicehotels.com', 'choice'], ['omnihotels.com', 'omni']];
 const EXTRA = { hyatt: ['Thompson', 'Secrets', 'Dreams', 'Breathless'], ihg: ['EVEN Hotel', 'Avid Hotel'], marriott: ['AC Hotel', 'Luxury Collection'] };
 function has(k, text) {
@@ -144,7 +144,7 @@ vDetails.addEventListener('click', e => { if (e.target.closest('.ap-back')) { cl
 document.addEventListener('keydown', e => { if (e.key !== 'Escape' || document.querySelector('.menu-open')) return; if (!vDetails.hidden) closeDetails(); else if (!vCards.hidden) { show(vBrowse, 'l'); cardBtn.querySelector('button').focus() } });
 
 /* ---------- Card picker ---------- */
-function useCard(c) { card = c || null; store.set('cw-ht-card', card && card.id); tab = 'all'; group = null; paintCardBtn(); search() }
+function useCard(c) { card = c || null; store.set('cw-ht-card', card && card.id); tab = 'all'; group = null; paintCardBtn(); if (!finding) search() }
 function openCards() {
   if (!cards.length) return;
   vCards.innerHTML = '<div class="ap-dtop">' + back + '<h2 tabindex="-1">' + esc(T.cardTitle) + '</h2></div><div class="ap-dbody">' + cards.map(c => '<button type="button" class="ap-crow" data-id="' + esc(c.id) + '" aria-pressed="' + (c === card) + '">' + swatch(c) + '<span class="ap-crow-t"><b>' + esc(cname(c)) + '</b><small>' + esc(c.issuer) + '</small></span>' + mk(c) + '</button>').join('') + '</div>';
@@ -195,8 +195,9 @@ function place(p) {
   const chain = chainOf(p.name, p.urls); if (!chain || (!chainOf(p.name) && !key(p.name).includes(' '))) return null; const address = p.formattedAddress || '', lat = p.coordinate.latitude, lon = p.coordinate.longitude;
   return { id: p.id || p.name + lat + lon, name: p.name, address, street: p.fullThoroughfare || address.split(',')[0], chain, sure: !!chainOf(p.name), lat, lon };
 }
+let finding = false;   // a typed or saved city is being looked up: the map's own search must not cancel it
 async function search() {
-  clearTimeout(timer); const v = view(), me = ++run; if (!v) return; last = v; group = null;
+  clearTimeout(timer); finding = false; const v = view(), me = ++run; if (!v) return; last = v; group = null;
   if (v.n - v.s > TOO_WIDE) { hotels = []; state = 'zoom'; if (vBrowse.hidden === false) render(); else draw(); return }
   const want = card ? ORDER.filter(c => card.on[c]) : ORDER;
   hotels = hotels.filter(h => want.includes(h.chain) && inside(h, v)); if (state !== 'ok' || !hotels.length) { state = 'loading'; hotels = [] } render(); if (state === 'ok') say(T.loading);
@@ -211,7 +212,7 @@ async function search() {
 }
 /* After the map stops: search again once it moved more than a third of its width, or zoomed. */
 function moved() {
-  clearTimeout(timer); timer = setTimeout(() => {
+  clearTimeout(timer); if (finding) return; timer = setTimeout(() => {
     if (sel) return; const v = view(); if (!v) return; const w = last && wide(last), z = last && wide(v) / w;
     if (!last || Math.abs((v.w + v.e) - (last.w + last.e)) / 2 > w / 3 || Math.abs((v.n + v.s) - (last.n + last.s)) / 2 > (last.n - last.s) / 3 || z > 1.25 || z < .75) search();
   }, 600);
@@ -220,9 +221,9 @@ let spanNow = 0;
 function settled() { const s = map.region.span.longitudeDelta; if (Math.abs(s - spanNow) > spanNow * .02) { spanNow = s; group = null; if (vBrowse.hidden) draw(); else if (state === 'ok') render() } moved() }
 const go = (lat, lon, span) => { map.padding = pad(); map.setRegionAnimated(new mapkit.CoordinateRegion(new mapkit.Coordinate(lat, lon), new mapkit.CoordinateSpan(span, span)), false) };
 async function find(text, first) {
-  const me = ++run; state = 'loading'; hotels = []; group = null; render(); let p, d;
-  try { d = await ask(text, first ? {} : { region: map.region }); p = d.places && d.places[0] } catch (e) { if (me !== run) return; if (first) { search(); return } state = 'fail'; render(); return }
-  if (me !== run) return; if (!p) { if (first) { search(); return } state = 'nowhere'; render(); return }
+  clearTimeout(timer); finding = true; const me = ++run; state = 'loading'; hotels = []; group = null; render(); let p, d;
+  try { d = await ask(text, first ? {} : { region: map.region }); p = d.places && d.places[0] } catch (e) { if (me !== run) return; finding = false; if (first) { input.value = start.name; search(); return } state = 'fail'; render(); return }
+  if (me !== run) return; finding = false; if (!p) { if (first) { input.value = start.name; search(); return } state = 'nowhere'; render(); return }
   store.set('cw-ht-city', text); const h = place(p);
   go(p.coordinate.latitude, p.coordinate.longitude, h ? .03 : mobile() ? .035 : .05); await search(); if (h && !(card && !card.on[h.chain])) select(hotels.find(x => x.id === h.id) || h);
 }
@@ -233,7 +234,7 @@ paintCardBtn(); setSheet('half', true); render();
 try {
   data = await fetch('/hotels/cards.json?v=1').then(r => { if (!r.ok) throw 0; return r.json() });
   const day = new Date().toISOString().slice(0, 10); cards = data.cards.filter(c => !c.from || c.from <= day); card = cards.find(c => c.id === store.get('cw-ht-card')) || null; paintCardBtn();
-  mapkit.addEventListener('error', () => { if (!hotels.length) { run++; state = 'fail'; if (!vBrowse.hidden) render() } });
+  mapkit.addEventListener('error', () => { if (!hotels.length) { run++; finding = false; state = 'fail'; if (!vBrowse.hidden) render() } });
   mapkit.init({ authorizationCallback: d => d(token), language: T.loc });
   map = new mapkit.Map('ap-map', { colorScheme: dark() ? mapkit.Map.ColorSchemes.Dark : mapkit.Map.ColorSchemes.Light, mapType: mapkit.Map.MapTypes.Standard, showsMapTypeControl: false, showsZoomControl: !mobile(), showsScale: mapkit.FeatureVisibility.Hidden, showsCompass: mapkit.FeatureVisibility.Hidden, isRotationEnabled: false, showsPointsOfInterest: false, padding: pad(), region: new mapkit.CoordinateRegion(new mapkit.Coordinate(start.lat, start.lon), new mapkit.CoordinateSpan(mobile() ? .035 : .05, mobile() ? .035 : .05)) });
 } catch (e) { state = 'fail'; map = null; render(); return }
