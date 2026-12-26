@@ -284,4 +284,4 @@ var mq=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)');function fo
 })();
 </script>
 <script>(()=>{const g=document.querySelector(".duo-slides");if(!g)return;const slides=[...g.querySelectorAll(".duo-slide")];let t=false;const fit=()=>{t=false;const x=g.getBoundingClientRect().left;let best=slides[0],d=1e9;for(const s of slides){const dd=Math.abs(s.getBoundingClientRect().left-x);if(dd<d){d=dd;best=s}}g.style.height=(best.offsetHeight+14)+"px"};const req=()=>{if(!t){t=true;requestAnimationFrame(fit)}};g.addEventListener("scroll",req,{passive:true});window.addEventListener("resize",req);slides.forEach(s=>s.querySelectorAll("img").forEach(i=>i.complete||i.addEventListener("load",req)));fit()})();</script></body></html>
-<script src="/a11y.js?v=14"></script>
+<script src="/a11y.js?v=15"></script>
