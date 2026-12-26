@@ -1,0 +1,22 @@
+/* Hotels page: small additions on top of /airports/app.css (EN and FR share this file). */
+.ap-top{padding-bottom:12px}.ap-cardbtn .ap-cb-txt{font-size:.92rem;font-weight:700}
+.ap-status{padding-top:6px;font-size:.875rem;font-weight:700;color:#dfe7f1}
+.ap-row{grid-template-columns:40px minmax(0,1fr) auto}
+.ht-bed{width:40px}
+.ap-name,.ap-count,.ap-crow-t small{font-size:.82rem}.ap-count{font-weight:800}
+.ap-tab{font-weight:700}.ap-tab span{opacity:1;font-weight:700}
+.ap-tab[aria-pressed="true"]{background:#f4f7fb;border-color:#f4f7fb;color:#0b1626}
+.ap-dtop p{font-size:.9rem}.ap-forcard{font-weight:700;font-size:.9rem}
+.ap-card b{font-size:.82rem;letter-spacing:0;text-transform:none;color:#dfe7f1}.ap-card strong{display:block;margin-top:5px;line-height:1.15}.ap-card small{margin-top:3px;font-size:.82rem;color:#dfe7f1}
+.ht-h3{margin:4px 0;font-size:.95rem;font-weight:800}
+#ap-details .ap-crow{padding:9px 6px}#ap-details .ap-crow small{white-space:normal;color:#dfe7f1}
+.ht-open{display:grid;place-items:center;min-height:46px;margin-top:14px;border-radius:14px;background:#0066cc;color:#fff!important;font-weight:800;font-size:.95rem;text-decoration:none}
+.ht-open:focus-visible{outline:3px solid #f2c777;outline-offset:2px}
+.ht-group{display:grid;place-items:center;width:34px;height:34px;border:2px solid #e9f3ff;border-radius:50%;background:#1f6fff;color:#fff;font:800 14px/1 "Nunito",system-ui,sans-serif;box-shadow:0 2px 8px #0008;cursor:pointer}
+.ht-pin,.ht-group{animation:none!important}
+.ht-no{padding:0 22px}
+html[data-theme="light"] .ap-status,html[data-theme="light"] .ap-card b,html[data-theme="light"] .ap-card small,html[data-theme="light"] #ap-details .ap-crow small{color:#26394f}
+html[data-theme="light"] .ap-tab[aria-pressed="true"]{background:#0b1626;border-color:#0b1626;color:#fff}
+@media (max-width:760px){.ap-top{padding-bottom:6px}.ht-no{padding:0 18px}}
+#ap-details .ap-crow b{white-space:normal}
+@media (min-width:761px){.ap-panel{width:clamp(350px,27vw,420px)}}
