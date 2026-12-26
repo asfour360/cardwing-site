@@ -185,7 +185,7 @@ const ask = (text, o) => new Promise((ok, no) => {
   try { new mapkit.Search({ language: T.loc, ...o }).search(text, (err, d) => { clearTimeout(t); err ? no(err) : ok(d) }) } catch (e) { clearTimeout(t); no(e) }
 });
 /* One Apple search returns about 20 places and favors hotels with the chain's name, so big chains get a few. */
-const ASK = { hilton: ['Hilton hotel', 'DoubleTree', 'Hampton Inn', 'Embassy Suites', 'Conrad hotel'], marriott: ['Marriott hotel', 'Courtyard by Marriott', 'Sheraton', 'Westin', 'Residence Inn', 'The Ritz-Carlton', 'St. Regis'], hyatt: ['Hyatt hotel'], ihg: ['IHG hotel', 'Holiday Inn'], wyndham: ['Wyndham hotel', 'Days Inn', 'La Quinta', 'Ramada'], choice: ['Comfort Inn', 'Quality Inn', 'Cambria hotel'], omni: ['Omni hotel'] };
+const ASK = { hilton: ['Hilton hotel', 'DoubleTree', 'Hampton Inn', 'Embassy Suites', 'Conrad hotel', 'Waldorf Astoria'], marriott: ['Marriott hotel', 'Courtyard by Marriott', 'Sheraton', 'Westin', 'Residence Inn', 'The Ritz-Carlton', 'St. Regis'], hyatt: ['Hyatt hotel'], ihg: ['IHG hotel', 'Holiday Inn'], wyndham: ['Wyndham hotel', 'Days Inn', 'La Quinta', 'Ramada'], choice: ['Comfort Inn', 'Quality Inn', 'Cambria hotel'], omni: ['Omni hotel'] };
 const FEW = { hilton: 2, marriott: 3, hyatt: 1, ihg: 1, wyndham: 1, choice: 1, omni: 1 };   // with no card picked, every chain is asked, so fewer each
 const nearby = region => new Promise((ok, no) => { const t = setTimeout(() => no(new Error('timeout')), 12000); try { new mapkit.PointsOfInterestSearch({ language: T.loc, region, pointOfInterestFilter: hotelOnly() }).search((err, d) => { clearTimeout(t); err ? no(err) : ok(d) }) } catch (e) { clearTimeout(t); no(e) } });
 const hotelOnly = () => mapkit.PointOfInterestFilter.including([mapkit.PointOfInterestCategory.Hotel]);
@@ -193,7 +193,7 @@ const far = (a, b) => Math.hypot((a.lat - b.lat) * 111000, (a.lon - b.lon) * 111
 function place(p) {
   if (!p || !p.coordinate || (p.pointOfInterestCategory && p.pointOfInterestCategory !== mapkit.PointOfInterestCategory.Hotel)) return null;
   const chain = chainOf(p.name, p.urls); if (!chain) return null; const address = p.formattedAddress || '', lat = p.coordinate.latitude, lon = p.coordinate.longitude;
-  return { id: p.id || p.name + lat + lon, name: p.name, address, street: p.fullThoroughfare || address.split(',')[0], chain, lat, lon };
+  return { id: p.id || p.name + lat + lon, name: p.name, address, street: p.fullThoroughfare || address.split(',')[0], chain, sure: !!chainOf(p.name), lat, lon };
 }
 async function search() {
   clearTimeout(timer); const v = view(), me = ++run; if (!v) return; last = v; group = null;
@@ -206,7 +206,8 @@ async function search() {
   if (got.every(g => g.status === 'rejected')) { hotels = []; state = 'fail'; render(); return }
   const found = []; got.forEach(g => { if (g.status === 'fulfilled') (g.value.places || []).forEach(p => { const h = place(p); if (h && want.includes(h.chain) && inside(h, v) && !found.some(x => x.id === h.id || x.chain === h.chain && (x.name === h.name || key(x.name) === key(h.name)) && far(x, h) < 400 || far(x, h) < 40 && x.chain === h.chain && x.street === h.street && (key(x.name).includes(key(h.name)) || key(h.name).includes(key(x.name))))) found.push(h) }) });
   if (sel) { const same = found.find(h => h.id === sel.id); if (same) sel = same }
-  hotels = found; state = 'ok'; render();
+  // Apple sometimes lists one hotel twice; keep the one whose name says the brand.
+  hotels = found.filter(h => h.sure || !found.some(x => x !== h && x.sure && x.chain === h.chain && x.street === h.street && far(x, h) < 80)); state = 'ok'; render();
 }
 /* After the map stops: search again once it moved more than a third of its width, or zoomed. */
 function moved() {
