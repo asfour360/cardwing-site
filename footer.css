@@ -233,3 +233,9 @@ html[data-theme] #top :is(.gallery-block,.duo-showcase,.privacy-feature,.widget-
 html[data-theme] #top :is(.gallery-block,.duo-showcase,.privacy-feature,.widget-gallery) p .pro-gold{color:#f6d899!important}
 #top .story.duo-showcase{padding:24px}
 #top .story .gallery-block:has(>.widget-gallery){padding:24px}
+
+/* One header on every page: Download, then the theme switch, then the menu. */
+.top>.theme-toggle{order:1}.top>.nav-menu{order:2}
+html body .top>.nav-download.nav-download{background:#0066cc!important;color:#fff!important}
+html body .top>.nav-download.nav-download:hover{background:#0057ad!important}
+.ap-page .ap-note a{text-decoration:none}
