@@ -27,6 +27,14 @@ a{color:inherit}
 main{padding:92px 0 40px}
 .bn-head h1{font-size:clamp(2rem,7vw,2.8rem);line-height:1.08;letter-spacing:-.035em;margin:12px 0 8px}
 .bn-head p{margin:0;color:var(--muted)}
+/* Pay-in-full notice: gold and navy like the Bonuses pill, same in light and dark. */
+.bn-pay{display:flex;align-items:center;gap:14px;margin-top:20px;padding:18px 16px;border-radius:22px;background:#f2c777;color:#10223f}
+.bn-pay-ic{flex:none;display:grid;place-items:center;width:52px;height:52px;border-radius:15px;background:#fff}
+.bn-pay div{min-width:0}
+.bn-pay strong,.bn-pay div span{display:block}
+.bn-pay strong{font-size:1.3rem;line-height:1.25;letter-spacing:-.02em;font-weight:800;text-wrap:balance}
+.bn-pay div span{margin-top:4px;line-height:1.35;font-weight:700}
+@media (min-width:700px){.bn-pay{gap:18px;padding:22px 24px}.bn-pay strong{font-size:1.45rem}}
 .bn-chips{display:flex;gap:8px;overflow-x:auto;margin:20px -16px 6px;padding:2px 16px 8px;scrollbar-width:none}
 .bn-chips::-webkit-scrollbar{display:none}
 .bn-chip{flex:none;min-height:36px;padding:6px 14px;border:1px solid var(--chipline);border-radius:999px;background:var(--chip);color:var(--ink);font:inherit;font-size:14px;font-weight:650;cursor:pointer}
