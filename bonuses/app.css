@@ -1,7 +1,7 @@
 /* Sign-up bonuses page (EN and FR). Mobile first; laid out like the app's Offers list (1.6). */
-:root{color-scheme:light dark;--bg:#f4f7fb;--ink:#182130;--muted:#4b5a6e;--box:#ffffffd9;--line:#dbe4ee;--good:#1d7a4c;--chip:#ffffff;--chipline:#c9d6e4;--chipon:#182130;--chiponink:#fff}
-html[data-theme="dark"]{--bg:#0b1522;--ink:#f2f6fb;--muted:#b8c6d8;--box:#ffffff12;--line:#ffffff1f;--good:#5fd39b;--chip:#ffffff0f;--chipline:#ffffff2e;--chipon:#f2f6fb;--chiponink:#0b1522}
-@media (prefers-color-scheme:dark){html:not([data-theme="light"]){--bg:#0b1522;--ink:#f2f6fb;--muted:#b8c6d8;--box:#ffffff12;--line:#ffffff1f;--good:#5fd39b;--chip:#ffffff0f;--chipline:#ffffff2e;--chipon:#f2f6fb;--chiponink:#0b1522}}
+:root{color-scheme:light dark;--bg:#f4f7fb;--ink:#182130;--muted:#4b5a6e;--box:#ffffffd9;--line:#dbe4ee;--good:#1d7a4c;--chip:#ffffff;--chipline:#c9d6e4;--chipon:#182130;--chiponink:#fff;--get:#e4ecf9;--getink:#0b3f8f}
+html[data-theme="dark"]{--bg:#0b1522;--ink:#f2f6fb;--muted:#b8c6d8;--box:#ffffff12;--line:#ffffff1f;--good:#5fd39b;--chip:#ffffff0f;--chipline:#ffffff2e;--chipon:#f2f6fb;--chiponink:#0b1522;--get:#1e3558;--getink:#cfe3ff}
+@media (prefers-color-scheme:dark){html:not([data-theme="light"]){--bg:#0b1522;--ink:#f2f6fb;--muted:#b8c6d8;--box:#ffffff12;--line:#ffffff1f;--good:#5fd39b;--chip:#ffffff0f;--chipline:#ffffff2e;--chipon:#f2f6fb;--chiponink:#0b1522;--get:#1e3558;--getink:#cfe3ff}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Nunito",system-ui,sans-serif;-webkit-text-size-adjust:100%}
 a{color:inherit}
@@ -56,7 +56,8 @@ a.bn-row:focus-visible{outline:3px solid #f2a900;outline-offset:-3px;border-radi
 .bn-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:5px}
 .bn-tag{font-size:.76rem;font-weight:650;color:var(--muted)}
 .bn-tag+.bn-tag:before{content:"·";margin-right:6px}
-.bn-chev{flex:none;opacity:.45}
+.bn-apply{flex:none;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 18px;border-radius:12px;background:var(--get);color:var(--getink);font-size:1rem;font-weight:700;line-height:1.2;text-align:center}
+@media (max-width:559px){.bn-apply{padding:8px 14px}html:lang(fr) a.bn-row{flex-wrap:wrap;row-gap:10px}html:lang(fr) a.bn-row .bn-txt{flex:1 0 calc(100% - 70px)}html:lang(fr) .bn-apply{margin-left:70px}}
 .bn-note{margin:14px 4px 0;font-size:.84rem;color:var(--muted)}
 .bn-empty{padding:18px 16px}
 .bn-row .bn-name{color:var(--ink)}
